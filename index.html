@@ -2,13 +2,27 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<title>F1 CIRCUS STYLE v1.20</title>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<title>F1 CIRCUS STYLE v1.22</title>
 <style>
-body{margin:0;padding:12px;background:#16191e;color:#e6edf3;font-family:Meiryo,sans-serif;display:flex;flex-direction:column;align-items:center;user-select:none}
+*{box-sizing:border-box;-webkit-touch-callout:none}
+body{margin:0;padding:10px;background:#16191e;color:#e6edf3;font-family:Meiryo,sans-serif;display:flex;flex-direction:column;align-items:center;user-select:none;-webkit-user-select:none;overflow-x:hidden}
 h1{font-size:18px;margin:0 0 8px 0}
-.wrap{display:flex;gap:14px;align-items:flex-start}
-.left{display:flex;flex-direction:column;gap:8px;width:744px}
-canvas{background:#26632b;border:2px solid #444c56;border-radius:6px;display:block}
+.wrap{display:flex;gap:14px;align-items:flex-start;justify-content:center;width:100%;max-width:1030px}
+.left{display:flex;flex-direction:column;gap:8px;width:744px;max-width:100%}
+canvas{background:#26632b;border:2px solid #444c56;border-radius:6px;display:block;width:100%;height:auto;touch-action:none}
+.touchPad{display:flex;justify-content:space-between;align-items:stretch;gap:10px;background:#21262d;border:1px solid #444c56;border-radius:8px;padding:10px;touch-action:none}
+.touchGroup{display:flex;gap:8px;align-items:stretch;flex:1}
+.tBtn{flex:1;min-height:66px;border-radius:8px;border:2px solid #58a6ff;background:#161b22;color:#e6edf3;font-size:15px;font-weight:bold;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.25;cursor:pointer;touch-action:none;transition:transform 0.04s,background-color 0.04s}
+.tBtn span{font-size:11px;color:#8b949e;font-weight:normal}
+.tBtn.accel{border-color:#3fb950}
+.tBtn.brake{border-color:#f85149}
+.tBtn.turbo{border-color:#f2cc60}
+.tBtn.active{background:#1f6feb;color:#fff;transform:scale(0.97)}
+.tBtn.accel.active{background:#238636}
+.tBtn.brake.active{background:#da3633}
+.tBtn.turbo.active{background:#d29922;color:#111418}
+.tBtn.turbo.active span{color:#111418}
 .hist{background:#21262d;border:1px solid #444c56;border-radius:6px;padding:10px 12px;font-size:12px;line-height:1.6}
 .hist b{color:#f2cc60;display:block;margin-bottom:4px}
 .hist ul{margin:0;padding-left:18px}
@@ -20,23 +34,41 @@ canvas{background:#26632b;border:2px solid #444c56;border-radius:6px;display:blo
 .rank{font-size:20px;font-weight:bold;text-align:center;color:#f2cc60}
 .bar{width:100%;height:7px;background:#30363d;border-radius:4px;overflow:hidden;margin-top:2px}
 .bar i{display:block;height:100%;width:100%}
-select,button{width:100%;padding:6px;margin-bottom:4px;font-size:12px;font-weight:bold;border-radius:4px;cursor:pointer}
+select,button.mainBtn{width:100%;padding:8px 6px;margin-bottom:4px;font-size:13px;font-weight:bold;border-radius:4px;cursor:pointer}
 select{background:#21262d;color:#e6edf3;border:1px solid #444c56}
-button{background:#1f6feb;color:#fff;border:none}
+button.mainBtn{background:#1f6feb;color:#fff;border:none;min-height:42px}
 .bestVal{font-size:30px;line-height:1.25;font-weight:bold;color:#7ee787;text-align:center;margin:6px 0}
 .bestSub{font-size:11px;color:#8b949e;text-align:center}
 @keyframes blinkWarn{0%,49%{opacity:1}50%,100%{opacity:0.25}}
 .blinkRed{color:#ff7b72;animation:blinkWarn 0.45s infinite}
+@media (max-width:960px){
+  .wrap{flex-direction:column;align-items:center}
+  .side{width:100%;max-width:744px}
+  .tBtn{min-height:74px;font-size:16px}
+}
 </style>
 </head>
 <body>
-<h1>F1 CIRCUS STYLE v1.20</h1>
+<h1>F1 CIRCUS STYLE v1.22</h1>
 <div class="wrap">
   <div class="left">
     <canvas id="game" width="740" height="900"></canvas>
+    <div class="touchPad" id="touchPad">
+      <div class="touchGroup">
+        <button type="button" class="tBtn" data-key="ArrowLeft">◀ LEFT<span>左ステア</span></button>
+        <button type="button" class="tBtn" data-key="ArrowRight">RIGHT ▶<span>右ステア</span></button>
+      </div>
+      <div class="touchGroup">
+        <button type="button" class="tBtn brake" data-key="ArrowDown">BRAKE<span>減速</span></button>
+        <button type="button" class="tBtn turbo" data-key="Space">TURBO<span>加速ブースト</span></button>
+        <button type="button" class="tBtn accel" data-key="ArrowUp">ACCEL<span>アクセル</span></button>
+      </div>
+    </div>
     <div class="hist">
-      <b>追加・実装済み仕様一覧（v1.20）</b>
+      <b>追加・実装済み仕様一覧（v1.22）</b>
       <ul>
+        <li>v1.22：マシンデザインを一回り大きくやや細長いプロポーションへ調整。ライバル車のゴール確定・固定化とゲーム終了後のリタイア／リザルト変動防止を実装。待機中のSpaceキーでレース開始に対応し、路面中央の破線を削除</li>
+        <li>v1.21：スマホ・タブレット向けマルチタッチ操作ボタン（LEFT / RIGHT / BRAKE / TURBO / ACCEL）をコース下に実装。レスポンシブ縮小表示とタッチ操作時のWeb Audio API音声アンロックに対応</li>
         <li>v1.20：マシンデザインをクラシックなドット絵F1風（ノーズ・サイドポンツーン・リアウイング／ディフューザー塗り分け・サスペンション表現）へ刷新し、オフスクリーンキャッシュで描画負荷を抑制</li>
         <li>v1.19：リタイア（HP 0%）したマシンがコース上に残って描画・すり抜けされる不具合を修正し、リタイア時にコース上から即座に消去するよう変更</li>
         <li>v1.18：14台対応のリザルト枠高さ動的調整と新記録（NEW RECORD!）表示を追加。ラップ記録時の前後タイム表示枠の横幅を文字列長に合わせて自動拡張。14台選択時にコース上へ背景のように固定誤描画される不具合を修正。最速タイム表示を縦横2倍サイズへ拡大。ピットアウト直後1.0秒間の無敵・無接触状態を自車・ライバル双方に追加</li>
@@ -104,7 +136,7 @@ button{background:#1f6feb;color:#fff;border:none}
       </select>
       <div id="specDesc" style="color:#8b949e;font-size:11px"></div>
     </div>
-    <button id="startBtn">レース開始（シグナル点灯）</button>
+    <button id="startBtn" class="mainBtn">レース開始（シグナル点灯）</button>
     <div class="panel">
       <div class="ptitle">レース状況</div>
       <div id="rankDisplay" class="rank">1位 / 8台</div>
@@ -125,8 +157,9 @@ button{background:#1f6feb;color:#fff;border:none}
     </div>
     <div class="panel">
       <div class="ptitle">操作</div>
-      ↑/W: アクセル ｜ ↓/S: ブレーキ<br>
-      ←→/AD: 左右 ｜ Space: ターボ<br>
+      待機中: Space で開始<br>
+      PC: ↑↓←→ / WASD ＋ Space<br>
+      スマホ: コース下のタッチボタン操作<br>
       右縁石を越えて分岐レーンへ入るとピットイン
     </div>
     <div class="panel">
@@ -144,6 +177,7 @@ var ROAD_CENTER_X=395;
 var START_STRAIGHT_Z=1500;
 var PIT_ZONE_START=LAP-4400,PIT_START=LAP-3700,PIT_ENTRY_END=LAP-2450,PIT_BOX_Z=LAP-1800,PIT_EXIT=LAP-400,PIT_LANE_OFFSET=112;
 var keys={};
+var touchKeys={};
 var steerHistory=[];
 var bestRecords={};
 try{
@@ -151,19 +185,96 @@ try{
   if(saved)bestRecords=JSON.parse(saved)||{};
 }catch(e){}
 
-window.addEventListener("keydown",function(e){keys[e.code]=true;if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Space"].indexOf(e.code)>=0)e.preventDefault()});
-window.addEventListener("keyup",function(e){keys[e.code]=false});
-
 var audioCtx=null;
-function playTone(freq,dur,type,vol,slideFreq){
-  if(soundSelect.value!=="on")return;
+function unlockAudio(){
   try{
     if(!audioCtx){
       var AC=window.AudioContext||window.webkitAudioContext;
       if(AC)audioCtx=new AC();
     }
+    if(audioCtx&&audioCtx.state==="suspended")audioCtx.resume();
+  }catch(e){}
+}
+
+var ck="mix",vk="std",dk="normal",phase="waiting",sTimer=0,sLights=0,prevLights=0,t0=0,elapsed=0;
+var bText="",bSubText="",bTimer=0,invTimer=0,slip=false,chicaneWarn=false,warnSoundTimer=0,condAlarmTimer=0;
+var isNewBest=false;
+var player={},rivals=[];
+var frameCnt=0,fpsVal=60,fpsLast=performance.now();
+
+function startRace(){
+  unlockAudio();
+  initGrid();
+  phase="signal";
+  startBtn.textContent="最初からやり直す";
+  playTone(440,0.08,"square",0.05);
+}
+
+window.addEventListener("keydown",function(e){
+  unlockAudio();
+  keys[e.code]=true;
+  if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Space"].indexOf(e.code)>=0)e.preventDefault();
+  if(e.code==="Space"&&phase==="waiting"){
+    startRace();
+  }
+});
+window.addEventListener("keyup",function(e){keys[e.code]=false});
+
+var touchButtons=document.querySelectorAll(".tBtn");
+function syncTouchState(e){
+  if(e)e.preventDefault();
+  unlockAudio();
+  var activeSet={};
+  if(e&&e.touches){
+    for(var i=0;i<e.touches.length;i++){
+      var t=e.touches[i];
+      var el=document.elementFromPoint(t.clientX,t.clientY);
+      var btn=el?el.closest(".tBtn"):null;
+      if(btn){
+        var k=btn.getAttribute("data-key");
+        if(k)activeSet[k]=true;
+      }
+    }
+  }
+  touchKeys=activeSet;
+  for(var j=0;j<touchButtons.length;j++){
+    var b=touchButtons[j];
+    var bk=b.getAttribute("data-key");
+    if(touchKeys[bk])b.classList.add("active");
+    else b.classList.remove("active");
+  }
+}
+
+var touchPadEl=document.getElementById("touchPad");
+touchPadEl.addEventListener("touchstart",syncTouchState,{passive:false});
+touchPadEl.addEventListener("touchmove",syncTouchState,{passive:false});
+touchPadEl.addEventListener("touchend",syncTouchState,{passive:false});
+touchPadEl.addEventListener("touchcancel",syncTouchState,{passive:false});
+
+for(var tbIdx=0;tbIdx<touchButtons.length;tbIdx++){
+  (function(btn){
+    var k=btn.getAttribute("data-key");
+    btn.addEventListener("mousedown",function(e){
+      e.preventDefault();unlockAudio();touchKeys[k]=true;btn.classList.add("active");
+    });
+    btn.addEventListener("mouseup",function(){
+      touchKeys[k]=false;btn.classList.remove("active");
+    });
+    btn.addEventListener("mouseleave",function(){
+      touchKeys[k]=false;btn.classList.remove("active");
+    });
+  })(touchButtons[tbIdx]);
+}
+
+function isPressed(code){
+  return !!(keys[code]||touchKeys[code]);
+}
+
+function playTone(freq,dur,type,vol,slideFreq){
+  if(soundSelect.value!=="on")return;
+  try{
+    unlockAudio();
     if(!audioCtx)return;
-    if(audioCtx.state==="suspended")audioCtx.resume();
     var now=audioCtx.currentTime;
     var osc=audioCtx.createOscillator();
     var gain=audioCtx.createGain();
@@ -181,7 +292,7 @@ function playTone(freq,dur,type,vol,slideFreq){
 
 var pixelCarSpriteCache={};
 function createPixelCarCanvas(mainHex,accHex){
-  var cols=18,rows=22,px=2;
+  var cols=18,rows=26,px=2;
   var oc=document.createElement("canvas");
   oc.width=cols*px;
   oc.height=rows*px;
@@ -204,38 +315,38 @@ function createPixelCarCanvas(mainHex,accHex){
   p(11,1,2,2,accHex);
   p(8,1,2,2,mainHex);
 
-  p(1,3,3,4,tire);
+  p(1,3,3,5,tire);
   p(1,3,3,1,tireHi);
-  p(14,3,3,4,tire);
+  p(14,3,3,5,tire);
   p(14,3,3,1,tireHi);
 
-  p(8,3,2,5,mainHex);
-  p(7,5,4,3,mainHex);
-  p(4,5,3,1,dark);
-  p(11,5,3,1,dark);
+  p(8,3,2,6,mainHex);
+  p(7,6,4,3,mainHex);
+  p(4,6,3,1,dark);
+  p(11,6,3,1,dark);
 
-  p(4,8,10,6,mainHex);
-  p(4,8,1,6,dark);
-  p(13,8,1,6,dark);
-  p(8,8,2,10,accHex);
-  p(7,9,4,3,dark);
-  p(8,9,2,2,helmet);
-  p(8,10,2,1,visor);
+  p(4,9,10,7,mainHex);
+  p(4,9,1,7,dark);
+  p(13,9,1,7,dark);
+  p(8,9,2,12,accHex);
+  p(7,10,4,3,dark);
+  p(8,10,2,2,helmet);
+  p(8,11,2,1,visor);
 
-  p(5,14,8,4,mainHex);
-  p(4,14,1,4,dark);
-  p(13,14,1,4,dark);
+  p(5,16,8,5,mainHex);
+  p(4,16,1,5,dark);
+  p(13,16,1,5,dark);
 
-  p(1,14,3,5,tire);
-  p(1,14,3,1,tireHi);
-  p(14,14,3,5,tire);
-  p(14,14,3,1,tireHi);
-  p(4,15,2,1,dark);
-  p(12,15,2,1,dark);
+  p(1,16,3,5,tire);
+  p(1,16,3,1,tireHi);
+  p(14,16,3,5,tire);
+  p(14,16,3,1,tireHi);
+  p(4,17,2,1,dark);
+  p(12,17,2,1,dark);
 
-  p(4,18,10,3,dark);
-  p(5,19,8,2,accHex);
-  p(7,19,4,2,dark);
+  p(4,21,10,4,dark);
+  p(5,22,8,2,accHex);
+  p(7,22,4,2,dark);
 
   return oc;
 }
@@ -320,12 +431,6 @@ var rivalBase=[
   {name:"BLU-4",spd:20.2,lane:-65,colorIdx:1,wear:0.98,turbo:1.18},
   {name:"YEL-4",spd:19.4,lane:10,colorIdx:2,wear:0.92,turbo:1.17}
 ];
-
-var ck="mix",vk="std",dk="normal",phase="waiting",sTimer=0,sLights=0,prevLights=0,t0=0,elapsed=0;
-var bText="",bSubText="",bTimer=0,invTimer=0,slip=false,chicaneWarn=false,warnSoundTimer=0,condAlarmTimer=0;
-var isNewBest=false;
-var player={},rivals=[];
-var frameCnt=0,fpsVal=60,fpsLast=performance.now();
 
 function getBestKey(){return ck+"__"+dk+"__"+LAPS}
 
@@ -522,12 +627,6 @@ function initGrid(){
   elapsed=0;sTimer=0;sLights=0;prevLights=0;bText="";bSubText="";bTimer=0;invTimer=0;slip=false;chicaneWarn=false;warnSoundTimer=0;condAlarmTimer=0;
 }
 
-function startRace(){
-  initGrid();
-  phase="signal";
-  startBtn.textContent="最初からやり直す";
-  playTone(440,0.08,"square",0.05);
-}
 courseSelect.onchange=carSelect.onchange=diffSelect.onchange=lapsSelect.onchange=carsCountSelect.onchange=function(){
   if(phase==="waiting")initGrid();
   else{
@@ -579,8 +678,8 @@ function update(dt){
     }
   }
 
-  var rawLt=!!(keys.ArrowLeft||keys.KeyA);
-  var rawRt=!!(keys.ArrowRight||keys.KeyD);
+  var rawLt=!!(isPressed("ArrowLeft")||isPressed("KeyA"));
+  var rawRt=!!(isPressed("ArrowRight")||isPressed("KeyD"));
   steerHistory.push({lt:rawLt,rt:rawRt});
   if(steerHistory.length>45)steerHistory.shift();
 
@@ -590,7 +689,7 @@ function update(dt){
   if(lm<PIT_START){player.pitDoneThisLap=false}
 
   var pitGeo=getPitGeometry(player.z,lm);
-  if(!player.finished&&player.pitMode==="none"&&!player.pitDoneThisLap&&lm>=PIT_START&&lm<=PIT_ENTRY_END){
+  if(!player.finished&&phase==="racing"&&player.pitMode==="none"&&!player.pitDoneThisLap&&lm>=PIT_START&&lm<=PIT_ENTRY_END){
     if(dc>ROAD-6&&dc<ROAD+170){
       player.pitMode="entering";
       bText="PIT LANE IN";bSubText="";bTimer=0.8;
@@ -599,10 +698,10 @@ function update(dt){
   }
 
   slip=false;
-  if(!player.finished&&player.pitMode==="none"&&!off&&player.speed>10){
+  if(!player.finished&&phase==="racing"&&player.pitMode==="none"&&!off&&player.speed>10){
     for(var s=0;s<rivals.length;s++){
       var rv=rivals[s];
-      if(rv.retired||rv.pitMode!=="none")continue;
+      if(rv.retired||rv.finished||rv.pitMode!=="none")continue;
       var dz=getTrackRelZ(rv.z,player.z);
       if(dz>65&&dz<380&&Math.abs(roadX(rv.z)+rv.lane-player.x)<32){slip=true;break}
     }
@@ -657,14 +756,14 @@ function update(dt){
         player.pitMode="none";
       }
     }else{
-      var up=keys.ArrowUp||keys.KeyW,dn=keys.ArrowDown||keys.KeyS;
+      var up=isPressed("ArrowUp")||isPressed("KeyW"),dn=isPressed("ArrowDown")||isPressed("KeyS");
       var delayFrames=getSteerDelayFrames(player.tire);
       var delayedIdx=Math.max(0,steerHistory.length-1-delayFrames);
       var delayedInput=steerHistory[delayedIdx]||{lt:false,rt:false};
       var lt=delayedInput.lt,rt=delayedInput.rt;
       var dullness=getTireSteerDullness(player.tire);
 
-      var tb=keys.Space&&player.turbo>0&&!off&&up;
+      var tb=isPressed("Space")&&player.turbo>0&&!off&&up;
       var tf=0.74+0.26*(player.tire/100);
       var hpFactor=0.88+0.12*(player.bodyHp/100);
       var ms=player.maxSpeed*tf*hpFactor;
@@ -702,6 +801,7 @@ function update(dt){
       player.z+=player.speed*Z_SCALE;
       var nl=Math.floor(player.z/LAP)+1;
       if(player.z>=GOAL){
+        player.z=GOAL;
         player.finished=true;player.finishTime=elapsed;phase="finished";
         recordBestIfNeeded(player.finishTime);
         playTone(784,0.14,"square",0.09);
@@ -716,15 +816,15 @@ function update(dt){
     }
   }else{
     player.speed*=0.97;
-    player.z+=player.speed*Z_SCALE;
+    player.z=Math.min(GOAL,player.z+player.speed*Z_SCALE);
   }
 
   for(var i=0;i<rivals.length;i++){
     var r=rivals[i];
     if(r.invTimer>0)r.invTimer-=dt;
     if(r.pitExitInvTimer>0)r.pitExitInvTimer=Math.max(0,r.pitExitInvTimer-dt);
-    r.isLapped=(!r.retired&&(player.z-r.z)>=LAP*0.95);
-    if(r.retired){
+    r.isLapped=(!r.retired&&!r.finished&&phase==="racing"&&(player.z-r.z)>=LAP*0.95);
+    if(r.retired||r.finished){
       r.speed=0;
       continue;
     }
@@ -733,7 +833,7 @@ function update(dt){
     if(rLm<PIT_START){r.pitDoneThisLap=false}
     var rPitGeo=getPitGeometry(r.z,rLm);
 
-    if(!r.finished&&r.pitMode==="none"&&!r.pitDoneThisLap&&Math.floor(r.z/LAP)<LAPS-1&&(r.tire<40||r.bodyHp<45)&&rLm>=PIT_START&&rLm<=PIT_ENTRY_END){
+    if(phase==="racing"&&r.pitMode==="none"&&!r.pitDoneThisLap&&Math.floor(r.z/LAP)<LAPS-1&&(r.tire<40||r.bodyHp<45)&&rLm>=PIT_START&&rLm<=PIT_ENTRY_END){
       r.pitMode="entering";
     }
 
@@ -774,7 +874,7 @@ function update(dt){
       if(Math.random()<ds.lFreq)r.tLane=(Math.random()*2-1)*(ROAD-42);
       r.lane+=(r.tLane-r.lane)*0.04;
       var cv=curveAt(r.z);
-      if(!r.finished&&cv<28&&r.turbo>15){
+      if(phase==="racing"&&cv<28&&r.turbo>15){
         if(!r.turboActive&&Math.random()<0.018)r.turboActive=true;
       }else{
         r.turboActive=false;
@@ -799,76 +899,85 @@ function update(dt){
       r.z+=r.speed*Z_SCALE;
       var rNextLap=Math.floor(r.z/LAP)+1;
       if(rNextLap>rPrevLap)r.lapTimes[rNextLap]=elapsed;
-      if(!r.finished&&r.z>=GOAL){r.finished=true;r.finishTime=elapsed}
-    }
-  }
-
-  for(var i=0;i<rivals.length;i++){
-    var a=rivals[i];
-    if(a.retired||a.pitMode!=="none"||a.pitExitInvTimer>0)continue;
-    for(var j=i+1;j<rivals.length;j++){
-      var b=rivals[j];
-      if(b.retired||b.pitMode!=="none"||b.pitExitInvTimer>0)continue;
-      var dz=getTrackRelZ(b.z,a.z),dl=b.lane-a.lane;
-      if(Math.abs(dl)<30&&Math.abs(dz)<150){
-        var rear=(dz>0)?a:b,front=(dz>0)?b:a;
-        if(rear.speed>front.speed){
-          rear.tLane=(front.lane>0)?Math.max(-ROAD+38,front.lane-52):Math.min(ROAD-38,front.lane+52);
-        }
-      }
-      if(Math.abs(dl)<28&&Math.abs(dz)<54){
-        var rCar=(dz>=0)?a:b,fCar=(dz>=0)?b:a;
-        rCar.speed=Math.min(rCar.speed,fCar.speed*0.85);
-        rCar.z-=6;
-        if(rCar.invTimer<=0){
-          rCar.bodyHp=Math.max(0,rCar.bodyHp-Math.round(ds.dmg*0.6));
-          rCar.invTimer=0.5;
-          if(rCar.bodyHp<=0){rCar.bodyHp=0;rCar.retired=true}
-        }
-        if(dl>=0){b.lane=Math.min(ROAD-32,b.lane+4);a.lane=Math.max(-ROAD+32,a.lane-4)}
-        else{b.lane=Math.max(-ROAD+32,b.lane-4);a.lane=Math.min(ROAD-32,a.lane+4)}
+      if(r.z>=GOAL){
+        r.z=GOAL;
+        r.speed=0;
+        r.turboActive=false;
+        r.pitMode="none";
+        r.finished=true;
+        r.finishTime=elapsed;
       }
     }
   }
 
-  for(var i=0;i<rivals.length;i++){
-    var r=rivals[i];
-    if(r.retired||r.pitMode!=="none"||r.pitExitInvTimer>0||player.pitExitInvTimer>0)continue;
-    var relZ=getTrackRelZ(r.z,player.z);
-    var sy=player.y-relZ,sx=roadX(r.z)+r.lane;
-    if(!player.finished&&player.pitMode==="none"&&Math.abs(sx-player.x)<32&&Math.abs(sy-player.y)<54){
-      if(relZ>=0){
-        var rel=Math.max(0.45,Math.abs(player.speed-r.speed)/12+0.6);
-        player.speed*=ds.cLoss;
-        player.tire=Math.max(0,player.tire-2.5*ds.wMul);
-        player.x+=(player.x<sx)?-18:18;
-        r.z+=16;
-        if(invTimer<=0){
-          var dmg=Math.round(ds.dmg*rel);
-          player.bodyHp=Math.max(0,player.bodyHp-dmg);
-          invTimer=0.45;
-          bText=(r.isLapped?"LAPPED CRASH! -":"CRASH! -")+dmg+"%";
-          bSubText="";
-          bTimer=0.8;
-          playTone(135,0.22,"sawtooth",0.11,55);
-          if(player.bodyHp<=0){player.bodyHp=0;player.speed=0;player.retired=true;phase="retired";break}
+  if(phase==="racing"){
+    for(var i=0;i<rivals.length;i++){
+      var a=rivals[i];
+      if(a.retired||a.finished||a.pitMode!=="none"||a.pitExitInvTimer>0)continue;
+      for(var j=i+1;j<rivals.length;j++){
+        var b=rivals[j];
+        if(b.retired||b.finished||b.pitMode!=="none"||b.pitExitInvTimer>0)continue;
+        var dz=getTrackRelZ(b.z,a.z),dl=b.lane-a.lane;
+        if(Math.abs(dl)<30&&Math.abs(dz)<150){
+          var rear=(dz>0)?a:b,front=(dz>0)?b:a;
+          if(rear.speed>front.speed){
+            rear.tLane=(front.lane>0)?Math.max(-ROAD+38,front.lane-52):Math.min(ROAD-38,front.lane+52);
+          }
         }
-      }else{
-        r.speed=Math.min(r.speed,player.speed*0.60);
-        r.z-=18;
-        if(r.invTimer<=0){
-          r.bodyHp=Math.max(0,r.bodyHp-Math.round(ds.dmg*0.75));
-          r.invTimer=0.45;
-          playTone(260,0.11,"square",0.08,160);
-          if(r.bodyHp<=0){
-            r.bodyHp=0;r.retired=true;
-            bText="BLOCK! "+r.name+" リタイア!";
+        if(Math.abs(dl)<28&&Math.abs(dz)<54){
+          var rCar=(dz>=0)?a:b,fCar=(dz>=0)?b:a;
+          rCar.speed=Math.min(rCar.speed,fCar.speed*0.85);
+          rCar.z-=6;
+          if(rCar.invTimer<=0){
+            rCar.bodyHp=Math.max(0,rCar.bodyHp-Math.round(ds.dmg*0.6));
+            rCar.invTimer=0.5;
+            if(rCar.bodyHp<=0){rCar.bodyHp=0;rCar.retired=true}
+          }
+          if(dl>=0){b.lane=Math.min(ROAD-32,b.lane+4);a.lane=Math.max(-ROAD+32,a.lane-4)}
+          else{b.lane=Math.max(-ROAD+32,b.lane-4);a.lane=Math.min(ROAD-32,a.lane+4)}
+        }
+      }
+    }
+
+    for(var i=0;i<rivals.length;i++){
+      var r=rivals[i];
+      if(r.retired||r.finished||r.pitMode!=="none"||r.pitExitInvTimer>0||player.pitExitInvTimer>0)continue;
+      var relZ=getTrackRelZ(r.z,player.z);
+      var sy=player.y-relZ,sx=roadX(r.z)+r.lane;
+      if(!player.finished&&player.pitMode==="none"&&Math.abs(sx-player.x)<32&&Math.abs(sy-player.y)<54){
+        if(relZ>=0){
+          var rel=Math.max(0.45,Math.abs(player.speed-r.speed)/12+0.6);
+          player.speed*=ds.cLoss;
+          player.tire=Math.max(0,player.tire-2.5*ds.wMul);
+          player.x+=(player.x<sx)?-18:18;
+          r.z+=16;
+          if(invTimer<=0){
+            var dmg=Math.round(ds.dmg*rel);
+            player.bodyHp=Math.max(0,player.bodyHp-dmg);
+            invTimer=0.45;
+            bText=(r.isLapped?"LAPPED CRASH! -":"CRASH! -")+dmg+"%";
             bSubText="";
-            bTimer=0.9;
-          }else if(bTimer<=0){
-            bText="BLOCK!";
-            bSubText="";
-            bTimer=0.45;
+            bTimer=0.8;
+            playTone(135,0.22,"sawtooth",0.11,55);
+            if(player.bodyHp<=0){player.bodyHp=0;player.speed=0;player.retired=true;phase="retired";break}
+          }
+        }else{
+          r.speed=Math.min(r.speed,player.speed*0.60);
+          r.z-=18;
+          if(r.invTimer<=0){
+            r.bodyHp=Math.max(0,r.bodyHp-Math.round(ds.dmg*0.75));
+            r.invTimer=0.45;
+            playTone(260,0.11,"square",0.08,160);
+            if(r.bodyHp<=0){
+              r.bodyHp=0;r.retired=true;
+              bText="BLOCK! "+r.name+" リタイア!";
+              bSubText="";
+              bTimer=0.9;
+            }else if(bTimer<=0){
+              bText="BLOCK!";
+              bSubText="";
+              bTimer=0.45;
+            }
           }
         }
       }
@@ -884,21 +993,21 @@ function drawCar(x,y,body,wing,tilt,isSlip,isTurbo,isRetired,isLapped,isPitInv){
   if(isPitInv)ctx.globalAlpha=0.55;
   if(isSlip){
     ctx.strokeStyle="rgba(121,192,255,0.75)";ctx.lineWidth=2;
-    ctx.beginPath();ctx.moveTo(-16,-34);ctx.lineTo(0,-44);ctx.lineTo(16,-34);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(-17,-40);ctx.lineTo(0,-52);ctx.lineTo(17,-40);ctx.stroke();
   }
   if(isTurbo){
     ctx.fillStyle="#ffa657";
-    ctx.beginPath();ctx.moveTo(-6,27);ctx.lineTo(0,39);ctx.lineTo(6,27);ctx.closePath();ctx.fill();
+    ctx.beginPath();ctx.moveTo(-6,32);ctx.lineTo(0,46);ctx.lineTo(6,32);ctx.closePath();ctx.fill();
   }
   var sprite=getPixelCarSprite(body,wing);
   ctx.imageSmoothingEnabled=false;
-  ctx.drawImage(sprite,-21,-26,42,52);
+  ctx.drawImage(sprite,-23,-32,46,64);
   if(isLapped){
     ctx.rotate(-(tilt||0));
     ctx.fillStyle="#f2cc60";
     ctx.font="bold 10px sans-serif";
     ctx.textAlign="center";
-    ctx.fillText("LAPPED",0,-32);
+    ctx.fillText("LAPPED",0,-38);
   }
   ctx.restore();
 }
@@ -986,6 +1095,8 @@ function drawHudRank(all,rk){
       ctx.fillText(curLap+"/"+LAPS+"周",216,ry);
     }else if(item.retired){
       ctx.fillStyle="#f85149";ctx.fillText("OUT",216,ry);
+    }else if(item.finished){
+      ctx.fillStyle="#7ee787";ctx.fillText("GOAL",216,ry);
     }else{
       var dm=Math.round((item.z-player.z)/8.5);
       ctx.fillStyle=dm>0?"#ff7b72":"#7ee787";
@@ -1036,7 +1147,6 @@ function draw(now){
     ctx.fillStyle=sharp?(st?"#f2cc60":"#16191e"):(st?"#da3633":"#e6edf3");
     ctx.fillRect(cx-ROAD-15,y,(ROAD+15)*2,step+1);
     ctx.fillStyle=crs.road;ctx.fillRect(cx-ROAD,y,ROAD*2,step+1);
-    if(Math.floor(wz/80)%2===0){ctx.fillStyle="rgba(255,255,255,0.35)";ctx.fillRect(cx-3,y,6,step+1)}
     if(lm<42){ctx.fillStyle=Math.floor(lm/21)%2===0?"#fff":"#111";ctx.fillRect(cx-ROAD,y,ROAD*2,step+1)}
   }
 
@@ -1074,7 +1184,7 @@ function draw(now){
       drawCar(rx,sy,r.body,r.wing,0,false,r.turboActive,false,r.isLapped,rPitInv);
     }
   }
-  var pTurbo=(keys.Space&&player.turbo>0&&!player.finished&&player.pitMode==="none"&&phase==="racing");
+  var pTurbo=(isPressed("Space")&&player.turbo>0&&!player.finished&&player.pitMode==="none"&&phase==="racing");
   var pPitInv=(player.pitExitInvTimer>0&&(Math.floor(now/80)%2===0));
   drawCar(player.x,player.y,cs.body,cs.wing,player.steer,slip,pTurbo,player.retired,false,pPitInv);
 
@@ -1099,7 +1209,7 @@ function draw(now){
     ctx.fillStyle="rgba(13,17,23,0.75)";ctx.fillRect(135,310,W-270,155);
     ctx.strokeStyle="#58a6ff";ctx.lineWidth=2;ctx.strokeRect(135,310,W-270,155);
     ctx.fillStyle="#fff";ctx.font="bold 21px sans-serif";ctx.fillText("設定を選んで「レース開始」を押してください",W/2,375);
-    ctx.font="14px sans-serif";ctx.fillStyle="#8b949e";ctx.fillText("赤5連シグナル点灯のあと、消灯でスタートします",W/2,412);
+    ctx.font="14px sans-serif";ctx.fillStyle="#8b949e";ctx.fillText("Spaceキーでも開始可能・赤5連シグナル消灯でスタート",W/2,412);
   }else if(phase==="signal"){
     ctx.fillStyle="rgba(13,17,23,0.85)";ctx.fillRect(W/2-170,135,340,84);
     for(var i=0;i<5;i++){
