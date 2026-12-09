@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
-<title>F1 CIRCUS STYLE v1.34</title>
+<title>F1 CIRCUS STYLE v1.37</title>
 <style>
 *{box-sizing:border-box;-webkit-touch-callout:none}
 body{margin:0;padding:10px;background:#16191e;color:#e6edf3;font-family:Meiryo,sans-serif;display:flex;flex-direction:column;align-items:center;user-select:none;-webkit-user-select:none;overflow-x:hidden}
@@ -86,7 +86,7 @@ button.subBtn{width:100%;padding:7px 6px;font-size:12px;font-weight:bold;border-
 </style>
 </head>
 <body>
-<h1>F1 CIRCUS STYLE v1.34</h1>
+<h1>F1 CIRCUS STYLE v1.37</h1>
 <div class="wrap">
   <div class="gameArea">
     <div class="canvasBox" id="canvasBox">
@@ -163,6 +163,29 @@ button.subBtn{width:100%;padding:7px 6px;font-size:12px;font-weight:bold;border-
                 <option value="off">OFF</option>
               </select>
             </div>
+            <div class="setupField">
+              <label for="bgmSelect">BGM</label>
+              <select id="bgmSelect">
+                <option value="__random__" selected>★ランダム</option>
+                <option value="none">音楽なし</option>
+                <option value="sound/music001.mp3">music001.mp3</option>
+                <option value="sound/music002.mp3">music002.mp3</option>
+                <option value="sound/music003.mp3">music003.mp3</option>
+                <option value="sound/music004.mp3">music004.mp3</option>
+                <option value="sound/music005.mp3">music005.mp3</option>
+                <option value="sound/music006.mp3">music006.mp3</option>
+              </select>
+            </div>
+            <div class="setupField">
+              <label for="bgmVolSelect">音楽ボリューム</label>
+              <select id="bgmVolSelect">
+                <option value="0.15">15%</option>
+                <option value="0.30">30%</option>
+                <option value="0.50" selected>50%</option>
+                <option value="0.75">75%</option>
+                <option value="1.00">100%</option>
+              </select>
+            </div>
           </div>
           <div id="specDesc" style="color:#8b949e;font-size:11px;text-align:center"></div>
           <div class="setupBestBox">
@@ -222,8 +245,11 @@ button.subBtn{width:100%;padding:7px 6px;font-size:12px;font-weight:bold;border-
     </div>
   </div>
   <div class="hist">
-    <b>追加・実装済み仕様一覧（v1.34）</b>
+    <b>追加・実装済み仕様一覧（v1.37）</b>
     <ul>
+      <li>v1.37：BGMファイルの参照先をHTML直下の sound フォルダ内の MP3ファイル（sound/music001.mp3 〜 sound/music006.mp3）へ変更</li>
+      <li>v1.36：BGM再生をシグナル消灯後のレース開始時に変更し、ゴール・リタイア時にフェードアウト停止＆再生位置リセットを行うよう改善。BGMに「★ランダム」（デフォルト）と「music2_020.wav」を追加し、音楽ボリュームのデフォルトを50%に変更。車体上部の順位表記を黒背景なしの拡大文字へ変更</li>
+      <li>v1.35：ローカル同一フォルダのWAVファイル（music_015.wav / music_020.wav / music2_008.wav / music2_017.wav / music2_018.wav）および「音楽なし」の選択と、音楽ボリューム調整を追加。スタート前スクロール中の自車表示をグリッド位置に固定し、レース中は周回遅れ（LAPPED）以外のマシンに現在順位を表示するよう変更</li>
       <li>v1.34：スターティンググリッドを左右2列（左列・右列の整列グリッド配置）に修正し、全車のグリッド枠を真っ直ぐ整列。レース開始時に1位マシン位置から最後尾の自車位置までカメラがスクロール紹介したあとシグナル点灯・スタートする演出を追加。雨・大雨時のターボ加速効果を大幅に低減（特に大雨時はほぼ効果なし・ターボゲージは通常通り消費）するよう調整</li>
       <li>v1.33：マシン台数に20台（チームカラー10色×最大2台構成）を追加し、デフォルト設定を「マシン台数20台・難易度HARD・周回数15周」に変更。タイヤ摩耗による最高速度低下率を緩やかに調整（最大26%低下→12%低下へ緩和）。大雨時の水しぶき粒サイズを2倍に拡大。天候ランダム変化を1レース最大4回まで・基本は変化しない低頻度発生へ調整。右パネル「組み合わせ別 最速タイム」のコース・難易度・周回表示文字を大きく強調</li>
       <li>v1.32：スタートグリッド枠を自車・ライバル同色（白線）に統一し、車に追従せずコース路面上に固定されて周回後も残る仕様へ修正。天候ランダム変化を隣接天候（晴天－曇－雨－大雨）の1段階ずつ遷移するよう変更。雨・大雨時のステアリング重さ（ハンドル切りづらさ）と大雨時の画面暗さを強化し、雨・大雨時に速度と天候に応じた水しぶきエフェクトをマシン後方に追加</li>
@@ -286,7 +312,7 @@ var gridCamZ=180;
 var gridIntroTimer=0;
 var resultReturnBtnRect=null;
 try{
-  var saved=localStorage.getItem("f1_circus_best_v134");
+  var saved=localStorage.getItem("f1_circus_best_v137");
   if(saved)bestRecords=JSON.parse(saved)||{};
 }catch(e){}
 
@@ -296,6 +322,98 @@ var floatBestLabel=document.getElementById("floatBestLabel");
 var floatBestVal=document.getElementById("floatBestVal");
 
 var audioCtx=null;
+var bgmTracks=[
+  "sound/music001.mp3",
+  "sound/music002.mp3",
+  "sound/music003.mp3",
+  "sound/music004.mp3",
+  "sound/music005.mp3",
+  "sound/music006.mp3"
+];
+var bgmAudio=new Audio();
+bgmAudio.loop=true;
+var currentBgmFile="";
+var bgmFadingOut=false;
+var bgmFadeTimer=0;
+var bgmFadeDuration=1.0;
+var bgmFadeStartVol=0;
+
+function getBgmVolume(){
+  var v=parseFloat(bgmVolSelect.value);
+  return isNaN(v)?0.50:Math.max(0,Math.min(1,v));
+}
+
+function applyBgmVolume(){
+  if(bgmFadingOut)return;
+  try{
+    bgmAudio.volume=getBgmVolume();
+  }catch(e){}
+}
+
+function resetBgmState(){
+  bgmFadingOut=false;
+  bgmFadeTimer=0;
+  try{
+    bgmAudio.pause();
+    bgmAudio.currentTime=0;
+    bgmAudio.removeAttribute("src");
+    bgmAudio.load();
+  }catch(e){}
+  currentBgmFile="";
+}
+
+function pickBgmFile(){
+  var sel=bgmSelect.value||"__random__";
+  if(sel==="none")return "";
+  if(sel==="__random__"){
+    var pool=bgmTracks.filter(function(f){return f!==currentBgmFile});
+    if(pool.length===0)pool=bgmTracks;
+    return pool[Math.floor(Math.random()*pool.length)];
+  }
+  return sel;
+}
+
+function startRaceBgm(){
+  resetBgmState();
+  var targetFile=pickBgmFile();
+  if(!targetFile)return;
+  currentBgmFile=targetFile;
+  bgmAudio.src=targetFile;
+  bgmAudio.currentTime=0;
+  bgmAudio.volume=getBgmVolume();
+  try{
+    var p=bgmAudio.play();
+    if(p&&typeof p.catch==="function")p.catch(function(){});
+  }catch(e){}
+}
+
+function beginBgmFadeOut(){
+  if(bgmFadingOut)return;
+  try{
+    if(bgmAudio.paused){
+      resetBgmState();
+      return;
+    }
+    bgmFadingOut=true;
+    bgmFadeTimer=0;
+    bgmFadeStartVol=Math.max(0.01,bgmAudio.volume);
+  }catch(e){
+    resetBgmState();
+  }
+}
+
+function updateBgmFade(dt){
+  if(!bgmFadingOut)return;
+  bgmFadeTimer+=dt;
+  var prog=Math.min(1,bgmFadeTimer/bgmFadeDuration);
+  try{
+    bgmAudio.volume=Math.max(0,bgmFadeStartVol*(1-prog));
+  }catch(e){}
+  if(prog>=1){
+    resetBgmState();
+  }
+}
+
 function unlockAudio(){
   try{
     if(!audioCtx){
@@ -364,6 +482,7 @@ function returnToSetupScreen(){
 
 function startRace(){
   unlockAudio();
+  resetBgmState();
   resultReturnBtnRect=null;
   initGrid();
   phase="grid_intro";
@@ -721,7 +840,7 @@ function recordBestIfNeeded(sec){
   if(typeof bestRecords[key]!=="number"||sec<bestRecords[key]){
     bestRecords[key]=sec;
     isNewBest=true;
-    try{localStorage.setItem("f1_circus_best_v134",JSON.stringify(bestRecords))}catch(e){}
+    try{localStorage.setItem("f1_circus_best_v137",JSON.stringify(bestRecords))}catch(e){}
   }else{
     isNewBest=false;
   }
@@ -885,7 +1004,6 @@ function initGrid(){
   var leftColX=-56;
   var rightColX=56;
   function getGridPosByRank(rankIdx){
-    // rankIdx: 0 = 1st place (front), totalGrid-1 = last place (rear)
     var row=Math.floor(rankIdx/2);
     var isRight=(rankIdx%2===1);
     var reverseRow=(Math.ceil(totalGrid/2)-1)-row;
@@ -956,6 +1074,14 @@ courseSelect.onchange=carSelect.onchange=diffSelect.onchange=lapsSelect.onchange
   if(phase==="waiting")initGrid();
   else syncDesc();
 };
+bgmSelect.onchange=function(){
+  if(phase==="racing"&&!player.finished&&!player.retired){
+    startRaceBgm();
+  }
+};
+bgmVolSelect.onchange=function(){
+  applyBgmVolume();
+};
 startBtn.onclick=startRace;initGrid();setSetupFloatVisible(true);
 
 function spawnWaterSpray(z,x,spd,intensity){
@@ -1018,6 +1144,7 @@ function update(dt){
 
   updateSmokes(dt);
   updateWaterSprays(dt);
+  updateBgmFade(dt);
   if(phase==="waiting")return;
 
   if(phase==="grid_intro"){
@@ -1043,14 +1170,7 @@ function update(dt){
     return;
   }
 
-  if(phase==="grid_intro"){
-    ctx.fillStyle="rgba(13,17,23,0.82)";
-    ctx.fillRect(ROAD_CENTER_X-155,74,310,44);
-    ctx.strokeStyle="#58a6ff";ctx.lineWidth=2;
-    ctx.strokeRect(ROAD_CENTER_X-155,74,310,44);
-    ctx.fillStyle="#f2cc60";ctx.font="bold 18px sans-serif";
-    ctx.fillText("STARTING GRID ("+TOTAL_CARS+"台)",ROAD_CENTER_X,102);
-  }else if(phase==="signal"){
+  if(phase==="signal"){
     sTimer+=dt;
     var countElapsed=Math.max(0,sTimer-0.5);
     sLights=(sTimer<0.5)?0:Math.min(5,Math.floor(countElapsed/0.7)+1);
@@ -1060,6 +1180,7 @@ function update(dt){
     }
     if(sTimer>=4.7){
       phase="racing";t0=performance.now();bText="GO!!";bSubText="";bTimer=1.2;
+      startRaceBgm();
       playTone(1040,0.32,"square",0.10);
     }
     return;
@@ -1244,6 +1365,7 @@ function update(dt){
         player.finishTime=elapsed;
         player.finishScreenY=player.y;
         phase="finished";
+        beginBgmFadeOut();
         recordBestIfNeeded(player.finishTime);
         playTone(784,0.14,"square",0.09);
         setTimeout(function(){playTone(1046,0.28,"square",0.10)},130);
@@ -1459,6 +1581,7 @@ function update(dt){
               player.retired=true;
               player.retireTimer=0;
               phase="retired";
+              beginBgmFadeOut();
               for(var psk=0;psk<8;psk++)spawnRetireSmoke(player.z,player.x,psk%2===0);
               break;
             }
@@ -1490,7 +1613,7 @@ function update(dt){
   }
 }
 
-function drawCar(x,y,body,wing,tilt,isSlip,isTurbo,isRetired,isLapped,isPitInv){
+function drawCar(x,y,body,wing,tilt,isSlip,isTurbo,isRetired,isLapped,isPitInv,rankLabel){
   ctx.save();
   ctx.translate(x,y);
   ctx.rotate(tilt||0);
@@ -1521,6 +1644,12 @@ function drawCar(x,y,body,wing,tilt,isSlip,isTurbo,isRetired,isLapped,isPitInv){
     ctx.font="bold 10px sans-serif";
     ctx.textAlign="center";
     ctx.fillText("LAPPED",0,-38);
+  }else if(rankLabel){
+    ctx.rotate(-(tilt||0));
+    ctx.font="bold 15px sans-serif";
+    ctx.textAlign="center";
+    ctx.fillStyle="#ffffff";
+    ctx.fillText(rankLabel,0,-38);
   }
   ctx.restore();
 }
@@ -1774,6 +1903,20 @@ function draw(now){
     }
   }
 
+  var all=[player].concat(rivals).sort(function(a,b){
+    if(a.retired&&!b.retired)return 1;
+    if(!a.retired&&b.retired)return -1;
+    if(a.finished&&b.finished)return a.finishTime-b.finishTime;
+    if(a.finished)return -1;
+    if(b.finished)return 1;
+    return b.z-a.z;
+  });
+  var rk=all.findIndex(function(x){return x.isPlayer})+1;
+  var rankMap={};
+  for(var rmIdx=0;rmIdx<all.length;rmIdx++){
+    rankMap[all[rmIdx].name]=(rmIdx+1)+"位";
+  }
+
   drawStartingGridMarkers(camZ);
   for(var i=0;i<rivals.length;i++){
     var r=rivals[i];
@@ -1785,27 +1928,19 @@ function draw(now){
       var pGeoR=(r.pitMode!=="none")?getPitGeometry(r.z,rLm):null;
       var rx=(pGeoR!==null)?pGeoR.cx:(roadX(r.z)+r.lane);
       var rPitInv=(r.pitExitInvTimer>0&&(Math.floor(now/80)%2===0));
-      drawCar(rx,sy,r.body,r.wing,0,false,r.turboActive,r.retired,r.isLapped,rPitInv);
+      var rRankLabel=(phase==="racing"&&!r.retired&&!r.isLapped)?rankMap[r.name]:"";
+      drawCar(rx,sy,r.body,r.wing,0,false,r.turboActive,r.retired,r.isLapped,rPitInv,rRankLabel);
     }
   }
-  var pDrawY=player.finished?player.finishScreenY:player.y;
+  var pDrawY=(phase==="grid_intro"||phase==="signal")?(player.y-(player.z-camZ)):(player.finished?player.finishScreenY:player.y);
   if(pDrawY>-90){
     var pTurbo=(isPressed("Space")&&player.turbo>0&&!player.finished&&!player.retired&&player.pitMode==="none"&&phase==="racing");
     var pPitInv=(player.pitExitInvTimer>0&&(Math.floor(now/80)%2===0));
-    drawCar(player.x,pDrawY,cs.body,cs.wing,player.steer,slip,pTurbo,player.retired,false,pPitInv);
+    var pRankLabel=(phase==="racing"&&!player.retired)?rankMap[player.name]:"";
+    drawCar(player.x,pDrawY,cs.body,cs.wing,player.steer,slip,pTurbo,player.retired,false,pPitInv,pRankLabel);
   }
   drawWaterSprays(camZ);
   drawSmokes(camZ);
-
-  var all=[player].concat(rivals).sort(function(a,b){
-    if(a.retired&&!b.retired)return 1;
-    if(!a.retired&&b.retired)return -1;
-    if(a.finished&&b.finished)return a.finishTime-b.finishTime;
-    if(a.finished)return -1;
-    if(b.finished)return 1;
-    return b.z-a.z;
-  });
-  var rk=all.findIndex(function(x){return x.isPlayer})+1;
 
   if(wk!=="clear"){
     ctx.save();
