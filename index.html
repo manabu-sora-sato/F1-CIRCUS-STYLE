@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
-<title>F1 CIRCUS STYLE v1.39</title>
+<title>F1 CIRCUS STYLE v1.40</title>
 <style>
 *{box-sizing:border-box;-webkit-touch-callout:none}
 body{margin:0;padding:10px;background:#16191e;color:#e6edf3;font-family:Meiryo,sans-serif;display:flex;flex-direction:column;align-items:center;user-select:none;-webkit-user-select:none;overflow-x:hidden}
 h1{font-size:18px;margin:0 0 8px 0}
 .wrap{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start;justify-content:center;width:100%;max-width:1030px}
 .gameArea{display:flex;flex-direction:column;gap:8px;width:744px;max-width:100%;order:1}
-.canvasBox{position:relative;width:100%;border-radius:6px;overflow:hidden;border:2px solid #444c56;background:#26632b}
+.canvasBox{position:relative;width:100%;border-radius:6px;overflow:hidden;border:2px solid #444c56;background:#1b222c}
 canvas{display:block;width:100%;height:auto;touch-action:none}
 .setupFloat{position:absolute;inset:0;background:rgba(13,17,23,0.78);display:flex;align-items:center;justify-content:center;padding:12px;z-index:10}
 .setupFloat.hidden{display:none}
@@ -86,7 +86,7 @@ button.subBtn{width:100%;padding:7px 6px;font-size:12px;font-weight:bold;border-
 </style>
 </head>
 <body>
-<h1>F1 CIRCUS STYLE v1.39</h1>
+<h1>F1 CIRCUS STYLE v1.40</h1>
 <div class="wrap">
   <div class="gameArea">
     <div class="canvasBox" id="canvasBox">
@@ -245,54 +245,8 @@ button.subBtn{width:100%;padding:7px 6px;font-size:12px;font-weight:bold;border-
     </div>
   </div>
   <div class="hist">
-    <b>追加・実装済み仕様一覧（v1.39）</b>
-    <ul>
-      <li>v1.39：ピットイン時のBGM音量を少し引き上げ（68%水準）、Web Audio APIのローシェルフフィルタで低音域（180Hz以下）を重点的に抑えつつコース復帰時にフェードインで元へ戻すよう調整。画面左下の余白に再生中ファイル名を「♪[ファイル名]」（白文字・黒枠）で表示</li>
-      <li>v1.37：BGMファイルの参照先をHTML直下の sound フォルダ内の MP3ファイル（sound/music001.mp3 〜 sound/music006.mp3）へ変更</li>
-      <li>v1.36：BGM再生をシグナル消灯後のレース開始時に変更し、ゴール・リタイア時にフェードアウト停止＆再生位置リセットを行うよう改善。BGMに「★ランダム」（デフォルト）と「music2_020.wav」を追加し、音楽ボリュームのデフォルトを50%に変更。車体上部の順位表記を黒背景なしの拡大文字へ変更</li>
-      <li>v1.35：ローカル同一フォルダのWAVファイル（music_015.wav / music_020.wav / music2_008.wav / music2_017.wav / music2_018.wav）および「音楽なし」の選択と、音楽ボリューム調整を追加。スタート前スクロール中の自車表示をグリッド位置に固定し、レース中は周回遅れ（LAPPED）以外のマシンに現在順位を表示するよう変更</li>
-      <li>v1.34：スターティンググリッドを左右2列（左列・右列の整列グリッド配置）に修正し、全車のグリッド枠を真っ直ぐ整列。レース開始時に1位マシン位置から最後尾の自車位置までカメラがスクロール紹介したあとシグナル点灯・スタートする演出を追加。雨・大雨時のターボ加速効果を大幅に低減（特に大雨時はほぼ効果なし・ターボゲージは通常通り消費）するよう調整</li>
-      <li>v1.33：マシン台数に20台（チームカラー10色×最大2台構成）を追加し、デフォルト設定を「マシン台数20台・難易度HARD・周回数15周」に変更。タイヤ摩耗による最高速度低下率を緩やかに調整（最大26%低下→12%低下へ緩和）。大雨時の水しぶき粒サイズを2倍に拡大。天候ランダム変化を1レース最大4回まで・基本は変化しない低頻度発生へ調整。右パネル「組み合わせ別 最速タイム」のコース・難易度・周回表示文字を大きく強調</li>
-      <li>v1.32：スタートグリッド枠を自車・ライバル同色（白線）に統一し、車に追従せずコース路面上に固定されて周回後も残る仕様へ修正。天候ランダム変化を隣接天候（晴天－曇－雨－大雨）の1段階ずつ遷移するよう変更。雨・大雨時のステアリング重さ（ハンドル切りづらさ）と大雨時の画面暗さを強化し、雨・大雨時に速度と天候に応じた水しぶきエフェクトをマシン後方に追加</li>
-      <li>v1.31：描画処理内へ移動すべきスタートグリッド描画関数（drawStartingGridMarkers）がupdate関数内に混入し参照エラーで走行・操作停止していた不具合を修正。天候選択（晴天・曇・雨・大雨）と「天候ランダム変化（ON / OFF）」を独立した2つの選択項目に分離</li>
-      <li>v1.30：スタート／シグナル画面に各車のグリッド枠（[を右90度回転させたコの字型マーカー）を表示し、コース上にもグリッドラインを残すよう変更。カウントダウン開始前に0.5秒のインターバルを追加。レース設定に天候（晴天・曇・雨・大雨）を追加し、レース中のランダム天候変化と路面・グリップ・摩耗・最高速への挙動反映を実装</li>
-      <li>v1.29：リザルト画面（完走・リタイア）の最下部にタップ・クリック可能な「レース設定画面に戻る」ボタンを配置。ゲーム終了後のSpaceキー（1回目）でも同条件を維持したままフロート設定画面へ戻り、もう一度Spaceキー（2回目）を押すことで同条件レースが開始される2段階操作に変更</li>
-      <li>v1.28：コントロールパネルの左右ステアパッドの横幅を拡大し、ブレーキボタンとの余白をすべて活用して操作領域をワイド化。レース前の各種設定（コース・マシン・難易度・周回数・台数・効果音）と「レース開始」ボタンをコース画面上にフロート表示する仕様に変更し、スクロールなしで即スタート可能に改善</li>
-      <li>v1.27：ファイナルラップ突入時の画面表示に合わせて連続通知音（4連コール）を再生するよう変更。リタイヤ（HP 0%）時に即座に消えず、エンジンから黒白煙を吹き出しながら惰性減速して停止する故障演出（自車・ライバル共通）を追加</li>
-      <li>v1.26：自機の視認性を確保するため、仮想コントローラーをコース画面上から外し、コース直下の専用コントロールパネル（不透明表示）へ移動。左側縦型距離ゲージの下端を元の高さ（855）へ復元</li>
-      <li>v1.25：PC版の描画負荷・スロー化の原因となっていた仮想パッドの backdrop-filter を削除し、ステア挙動を従来のまま統一</li>
-      <li>v1.24：画面レイアウト順を上から「game画面」「レース設定・開始画面」「追加実装情報」へ再構成。仮想コントローラー（左端：左右専用ステアパッド、右端：押下でアクセル＋上スライドでターボ、その左隣：アクセル・ターボを解除する単体ブレーキボタン）を実装</li>
-      <li>v1.23：ゴールライン通過後に自機・ライバル車とも急停止せず画面上部へ走り抜ける演出へ変更（順位・タイムは通過瞬間に確定固定）。1チーム（色）最大2台制限を維持したまま最大14台に対応できるようチームカラーを7色へ拡張。ゲーム終了後（完走・リタイア時）のSpaceキーによる再スタートに対応</li>
-      <li>v1.22：マシンデザインを一回り大きくやや細長いプロポーションへ調整。ライバル車のゴール確定・固定化とゲーム終了後のリタイア／リザルト変動防止を実装。待機中のSpaceキーでレース開始に対応し、路面中央の破線を削除</li>
-      <li>v1.21：スマホ・タブレット向けマルチタッチ操作とレスポンシブ縮小表示、タッチ操作時のWeb Audio API音声アンロックに対応</li>
-      <li>v1.20：マシンデザインをクラシックなドット絵F1風（ノーズ・サイドポンツーン・リアウイング／ディフューザー塗り分け・サスペンション表現）へ刷新し、オフスクリーンキャッシュで描画負荷を抑制</li>
-      <li>v1.19：リタイア（HP 0%）したマシンがコース上に残って描画・すり抜けされる不具合を修正し、リタイア時にコース上から即座に消去するよう変更</li>
-      <li>v1.18：14台対応のリザルト枠高さ動的調整と新記録（NEW RECORD!）表示を追加。ラップ記録時の前後タイム表示枠の横幅を文字列長に合わせて自動拡張。14台選択時にコース上へ背景のように固定誤描画される不具合を修正。最速タイム表示を縦横2倍サイズへ拡大。ピットアウト直後1.0秒間の無敵・無接触状態を自車・ライバル双方に追加</li>
-      <li>v1.17：ラップ通過時の順位・前後タイム差をラップタイムと同サイズ表記に統一。右メニュー「操作」下にコース×難易度×周回の組み合わせ別最速タイム欄を追加し、設定変更時に即時表示。マシン台数選択（8・10・12・14台）を追加して負荷検証に対応</li>
-      <li>v1.16：ピット入口の間口を広げ、通常レーン走行中にピットへ吸い込まれない判定に修正。周回ラップ通過時の画面表示に現在順位と前後マシンとのタイム差を追加。タイヤまたは本体HPが50%以下の間は警告アラームを継続再生</li>
-      <li>v1.15：難易度バランスを再調整。周回遅れライバルが1周以上の差で必ず同一コース上に周回出現するよう修正。ピット周辺区間を完全直線化し、周囲をグレーの進入不可エリア＆壁減速に変更。Web Audio APIによる効果音を追加</li>
-      <li>v1.14：周回遅れを実際のライバル車と連動化。ピットアウト後もピットレーンに沿って出口まで走行するよう修正。左上ミニ順位HUDの自車欄にリアルタイム周回数を表示。「PIT→」を太字かつ縦2倍の縦長表示に変更。コンディション％文字を大きくし、本体HP・タイヤを5段階表示化。タイヤ消耗度に応じた操舵タイムラグと反応低下を実装</li>
-      <li>v1.13：ピット手前路面に「PIT→」を3連続表示し、分岐レーンをグレーアスファルト化。進入レーン通過後はピット不可に制限。タイヤ交換（固定時間）・ターボ（高速回復）・本体HP（損傷量比例）の個別作業時間とピットアウト時の自然加速を調整。横幅を740pxへ拡大し左側ゲージをコース外へ分離</li>
-      <li>v1.12：周回数選択（3周・5周・10周・15周、初期値3周）を追加。ゴール距離・左側縦型ゲージの周回区切り・ピット判断が周回数に連動</li>
-      <li>v1.11：ピットをメインコース右側から分岐する枝分かれレーン化。ピットボックスで完全停止して全回復したのち、自動で発進合流する仕様に変更</li>
-      <li>v1.10：コースDのシケインを「真ん中直進では抜けない大きな横ズレ＋鋭角切り返し」へ刷新。減速なしで突っ込むとコースアウトしやすく、ブレーキングとライン取りが必須に</li>
-      <li>v1.09：コースDのシケインをさらに急角度・鋭切り返しに強化し、シケイン手前で画面上部に「！」警告サインを表示</li>
-      <li>v1.08：高速ストレート途中に減速必須の急切り返しを設けた「コースD: シケイン・サーキット」を追加。シケイン手前の黄黒ゼブラ表示と急減速AIに対応</li>
-      <li>v1.07：画面左側に縦型コース距離ゲージを追加。走行距離に応じて自車・ライバルのマーカーが下から上へ進み、全体位置と残り距離を把握可能に</li>
-      <li>v1.06：ライバル車にもタイヤ摩耗・本体HP・ターボの3要素を追加。直線での敵ターボ加速、タイヤ消耗時のピットイン回復、接触時の敵側HP減少とHP0%リタイアを実装</li>
-      <li>v1.05：全8台を4色×各2台（レッド・ブルー・イエロー・グリーン）の2カー体制に変更。スタート直線を必ずストレート発進に調整。自車ゴール時に左上ミニ順位HUDを非表示化</li>
-      <li>v1.04：敵車同士の当たり判定（追い越し回避・接触時の減速と押し戻し）を追加。UI更新を3フレームに1回へ間引き、実測FPS表示を追加</li>
-      <li>v1.03：画面左上に自分の順位と前後マシンの順位・車体色・距離差（m）を表示するミニ順位HUDを追加</li>
-      <li>v1.02：体感速度をさらに引き上げつつ、速度計表示のMAXを約320km/h基準にキャリブレーション調整</li>
-      <li>v1.01：バージョン管理開始（次回以降0.01刻み）。描画ステップを14pxへ拡大し、走行進行量と速度感を上げて体感速度を強化</li>
-      <li>ワイド画面（740x900）・1周3000mレース</li>
-      <li>開始ボタン後の赤5連シグナル点灯・消灯スタート</li>
-      <li>自車ゴール後も計測継続し、2位以降も個別ゴールタイムを表示</li>
-      <li>タイヤ摩耗・芝生減速と、難易度（EASY / NORMAL / HARD）・車種3種・コース4種を選択可能</li>
-      <li>スリップストリーム加速と、カーブ手前で減速するライバルAI</li>
-      <li>前方追突は自車減速＆本体HP減少（0%でリタイア）、後方被弾はブロック成功で相手のみ減速</li>
-      <li>道路描画ステップ化による軽量化</li>
-    </ul>
+    <b>バージョン管理（外部スプレッドシート管理へ移行済み）</b>
+    <div>最新：v1.40（B案フロント-1/3短縮マシン・12チーム24台対応・大雨→雨→曇遷移での水たまり発生・ダーク背景）※過去の変更履歴は「F1 CIRCUS STYLE バージョン管理表」で管理しています。</div>
   </div>
 </div>
 <script>
@@ -313,7 +267,7 @@ var gridCamZ=180;
 var gridIntroTimer=0;
 var resultReturnBtnRect=null;
 try{
-  var saved=localStorage.getItem("f1_circus_best_v139");
+  var saved=localStorage.getItem("f1_circus_best_v140");
   if(saved)bestRecords=JSON.parse(saved)||{};
 }catch(e){}
 
@@ -489,6 +443,11 @@ function unlockAudio(){
 
 var ck="mix",vk="std",dk="hard",wk="clear",wRand=true,phase="waiting",sTimer=0,sLights=0,prevLights=0,t0=0,elapsed=0;
 var weatherCycleTimer=0,weatherChangesCount=0;
+var prevWeatherState="clear";
+var sawHeavyRainCycle=false;
+var puddles=[];
+var onPuddle=false;
+var puddleWarnTimer=0;
 var weatherDefs={
   clear:{label:"晴天",grip:1.00,steerMul:1.00,wear:1.00,topMul:1.00,turboMul:1.00,road:"#343942",grass:"#26632b",tint:"rgba(255,235,170,0.02)",sprayRate:0},
   cloudy:{label:"曇",grip:0.95,steerMul:0.95,wear:0.96,topMul:0.99,turboMul:0.96,road:"#2d323b",grass:"#24572a",tint:"rgba(20,25,34,0.16)",sprayRate:0},
@@ -504,11 +463,58 @@ function getActiveRoadColor(crs){
   return "#161d26";
 }
 function getActiveGrassColor(crs){
-  if(wk==="clear")return crs.grass;
-  if(wk==="cloudy")return "#24572a";
-  if(wk==="rain")return "#1c4524";
-  return "#133019";
+  if(wk==="clear")return "#1b222c";
+  if(wk==="cloudy")return "#171d26";
+  if(wk==="rain")return "#121922";
+  return "#0d1219";
 }
+function spawnPuddlesForTrack(){
+  puddles=[];
+  var count=18;
+  for(var i=0;i<count;i++){
+    var pz=START_STRAIGHT_Z+1600+((i+0.5)/count)*(GOAL-START_STRAIGHT_Z-3200);
+    var lm=((pz%LAP)+LAP)%LAP;
+    if(lm>=PIT_ZONE_START-800)pz+=1400;
+    var side=((i%2===0)?-1:1)*(25+Math.random()*(ROAD-68));
+    var halfLen=130+Math.random()*95;
+    var halfW=26+Math.random()*14;
+    puddles.push({z:pz,offsetX:side,halfLen:halfLen,halfW:halfW});
+  }
+}
+
+function clearPuddles(){
+  puddles=[];
+  sawHeavyRainCycle=false;
+  onPuddle=false;
+}
+
+function handleWeatherTransition(nextW){
+  var prevW=wk;
+  wk=nextW;
+  weatherSelect.value=nextW;
+
+  if(nextW==="heavy_rain"){
+    sawHeavyRainCycle=true;
+  }else if(nextW==="clear"){
+    clearPuddles();
+  }else if(sawHeavyRainCycle&&((prevW==="heavy_rain"&&nextW==="rain")||(prevW==="rain"&&nextW==="cloudy"))){
+    if(puddles.length===0)spawnPuddlesForTrack();
+  }
+
+  prevWeatherState=nextW;
+  bText="WEATHER: "+weatherDefs[nextW].label+"!";
+  if(nextW==="cloudy"&&puddles.length>0){
+    bSubText="コース上に水たまり発生！大雨相当に注意";
+  }else if(nextW==="clear"){
+    bSubText="晴れ間が戻り水たまりが乾燥";
+  }else{
+    bSubText=(nextW==="heavy_rain")?"視界悪化・ハンドル超重！":((nextW==="rain")?"路面ウェット・ハンドル低下":"天候変化");
+  }
+  bTimer=2.0;
+  playTone(nextW==="heavy_rain"||nextW==="rain"?360:660,0.18,"triangle",0.08,nextW==="heavy_rain"||nextW==="rain"?260:880);
+  syncDesc();
+}
+
 function triggerRandomWeatherChange(){
   var idx=weatherOrder.indexOf(wk);
   if(idx<0)idx=0;
@@ -516,13 +522,19 @@ function triggerRandomWeatherChange(){
   if(idx>0)candidates.push(weatherOrder[idx-1]);
   if(idx<weatherOrder.length-1)candidates.push(weatherOrder[idx+1]);
   var nextW=candidates[Math.floor(Math.random()*candidates.length)];
-  wk=nextW;
-  weatherSelect.value=nextW;
-  bText="WEATHER: "+weatherDefs[nextW].label+"!";
-  bSubText=(nextW==="heavy_rain")?"視界悪化・ハンドル超重！":((nextW==="rain")?"路面ウェット・ハンドル低下":"天候変化");
-  bTimer=2.0;
-  playTone(nextW==="heavy_rain"||nextW==="rain"?360:660,0.18,"triangle",0.08,nextW==="heavy_rain"||nextW==="rain"?260:880);
-  syncDesc();
+  handleWeatherTransition(nextW);
+}
+
+function isCarOnPuddle(z,x){
+  if(puddles.length===0)return false;
+  for(var i=0;i<puddles.length;i++){
+    var pd=puddles[i];
+    if(Math.abs(z-pd.z)<=pd.halfLen){
+      var px=roadX(pd.z)+pd.offsetX;
+      if(Math.abs(x-px)<=pd.halfW)return true;
+    }
+  }
+  return false;
 }
 var bText="",bSubText="",bTimer=0,invTimer=0,slip=false,chicaneWarn=false,warnSoundTimer=0,condAlarmTimer=0;
 var isNewBest=false;
@@ -733,70 +745,178 @@ function spawnRetireSmoke(z,x,isDark){
 }
 
 var pixelCarSpriteCache={};
-function createPixelCarCanvas(mainHex,accHex){
-  var cols=18,rows=26,px=2;
-  var oc=document.createElement("canvas");
-  oc.width=cols*px;
-  oc.height=rows*px;
-  var octx=oc.getContext("2d");
-  octx.imageSmoothingEnabled=false;
-
-  function p(x,y,w,h,col){
-    octx.fillStyle=col;
-    octx.fillRect(x*px,y*px,w*px,h*px);
+function getTeamMetaByBodyWing(body,wing){
+  for(var i=0;i<teamPalette.length;i++){
+    if(teamPalette[i].body===body&&teamPalette[i].wing===wing)return teamPalette[i];
   }
+  return{code:"F1",body:body,wing:wing,sub:"#ffd60a",helmet:wing||"#ffd60a"};
+}
 
-  var dark="#14171c";
-  var tire="#1b1f26";
-  var tireHi="#3a414d";
-  var visor="#0d1015";
-  var helmet="#f0f6fc";
+function drawSafeRoundRect(ctx,x,y,w,h,r){
+  var rad=Math.min(r,w*0.5,h*0.5);
+  ctx.beginPath();
+  ctx.moveTo(x+rad,y);
+  ctx.lineTo(x+w-rad,y);
+  ctx.quadraticCurveTo(x+w,y,x+w,y+rad);
+  ctx.lineTo(x+w,y+h-rad);
+  ctx.quadraticCurveTo(x+w,y+h,x+w-rad,y+h);
+  ctx.lineTo(x+rad,y+h);
+  ctx.quadraticCurveTo(x,y+h,x,y+h-rad);
+  ctx.lineTo(x,y+rad);
+  ctx.quadraticCurveTo(x,y,x+rad,y);
+  ctx.closePath();
+}
 
-  p(4,1,10,2,dark);
-  p(5,1,2,2,accHex);
-  p(11,1,2,2,accHex);
-  p(8,1,2,2,mainHex);
+function createSlimBCarCanvas(mainHex,accHex,subHex,helmetHex){
+  var w=46,h=67;
+  var oc=document.createElement("canvas");
+  oc.width=w;
+  oc.height=h;
+  var ctx=oc.getContext("2d");
+  var cx=w/2;
 
-  p(1,3,3,5,tire);
-  p(1,3,3,1,tireHi);
-  p(14,3,3,5,tire);
-  p(14,3,3,1,tireHi);
+  var frontInward=0.17/3;
+  var fwHalfW=0.34;
+  var bodySideX=0.285;
+  var bodyTailX=0.42;
+  var bodyNoseW=0.082;
+  var cockpitR=0.082;
 
-  p(8,3,2,6,mainHex);
-  p(7,6,4,3,mainHex);
-  p(4,6,3,1,dark);
-  p(11,6,3,1,dark);
+  var refH=64;
+  var fTireW=w*0.17;
+  var fTireH=refH*0.20;
+  var rTireW=w*0.19;
+  var rTireH=refH*0.22;
 
-  p(4,9,10,7,mainHex);
-  p(4,9,1,7,dark);
-  p(13,9,1,7,dark);
-  p(8,9,2,12,accHex);
-  p(7,10,4,3,dark);
-  p(8,10,2,2,helmet);
-  p(8,11,2,1,visor);
+  var fTireY=h*0.14;
+  var rTireY=h*0.65;
 
-  p(5,16,8,5,mainHex);
-  p(4,16,1,5,dark);
-  p(13,16,1,5,dark);
+  var fOffset=(0.36-frontInward)*w;
+  var fLeftX=cx-fOffset-fTireW*0.5;
+  var fRightX=cx+fOffset-fTireW*0.5;
+  var rLeftX=w*0.03;
+  var rRightX=w*0.78;
 
-  p(1,16,3,5,tire);
-  p(1,16,3,1,tireHi);
-  p(14,16,3,5,tire);
-  p(14,16,3,1,tireHi);
-  p(4,17,2,1,dark);
-  p(12,17,2,1,dark);
+  var shSideX=w*(bodySideX+0.02);
+  var shTailX=w*(bodyTailX+0.01);
+  var shNoseW=w*(bodyNoseW*0.9);
+  ctx.fillStyle="rgba(0,0,0,0.22)";
+  ctx.beginPath();
+  ctx.moveTo(cx+w*0.015,h*0.075);
+  ctx.lineTo(cx+shNoseW+w*0.015,h*0.35);
+  ctx.lineTo(w-shSideX+w*0.015,h*0.42);
+  ctx.lineTo(w-shTailX+w*0.015,h*0.86);
+  ctx.lineTo(shTailX+w*0.015,h*0.86);
+  ctx.lineTo(shSideX+w*0.015,h*0.42);
+  ctx.lineTo(cx-shNoseW+w*0.015,h*0.35);
+  ctx.closePath();
+  ctx.fill();
 
-  p(4,21,10,4,dark);
-  p(5,22,8,2,accHex);
-  p(7,22,4,2,dark);
+  var fAxle1=fTireY+fTireH*0.40;
+  var fAxle2=fTireY+fTireH*0.66;
+  var rAxle1=rTireY+rTireH*0.38;
+  var rAxle2=rTireY+rTireH*0.62;
+  ctx.strokeStyle="#11151d";
+  ctx.lineWidth=Math.max(1.8,w*0.042);
+  ctx.beginPath();
+  ctx.moveTo(fLeftX+fTireW*0.5,fAxle1);ctx.lineTo(fRightX+fTireW*0.5,fAxle1);
+  ctx.moveTo(fLeftX+fTireW*0.5,fAxle2);ctx.lineTo(fRightX+fTireW*0.5,fAxle2);
+  ctx.moveTo(rLeftX+rTireW*0.5,rAxle1);ctx.lineTo(rRightX+rTireW*0.5,rAxle1);
+  ctx.moveTo(rLeftX+rTireW*0.5,rAxle2);ctx.lineTo(rRightX+rTireW*0.5,rAxle2);
+  ctx.stroke();
+
+  function drawTire(tx,ty,tw,th){
+    ctx.fillStyle="#181c22";
+    ctx.strokeStyle="#090b0e";
+    ctx.lineWidth=Math.max(1.1,w*0.022);
+    drawSafeRoundRect(ctx,tx,ty,tw,th,tw*0.28);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle="rgba(255,255,255,0.22)";
+    ctx.fillRect(tx+tw*0.22,ty+th*0.14,tw*0.22,th*0.72);
+  }
+  drawTire(fLeftX,fTireY,fTireW,fTireH);
+  drawTire(fRightX,fTireY,fTireW,fTireH);
+  drawTire(rLeftX,rTireY,rTireW,rTireH);
+  drawTire(rRightX,rTireY,rTireW,rTireH);
+
+  var fwL=cx-w*fwHalfW;
+  var fwR=cx+w*fwHalfW;
+  ctx.fillStyle=mainHex;
+  ctx.strokeStyle="#0d1117";
+  ctx.lineWidth=Math.max(1.2,w*0.025);
+  ctx.beginPath();
+  ctx.moveTo(fwL,h*0.085);
+  ctx.lineTo(cx,h*0.04);
+  ctx.lineTo(fwR,h*0.085);
+  ctx.lineTo(fwR-w*0.03,h*0.13);
+  ctx.lineTo(fwL+w*0.03,h*0.13);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle=accHex;
+  ctx.fillRect(fwL-w*0.02,h*0.055,w*0.045,h*0.085);
+  ctx.fillRect(fwR-w*0.025,h*0.055,w*0.045,h*0.085);
+
+  var sxL=w*bodySideX;
+  var sxR=w*(1-bodySideX);
+  var txL=w*bodyTailX;
+  var txR=w*(1-bodyTailX);
+  var nxL=cx-w*bodyNoseW;
+  var nxR=cx+w*bodyNoseW;
+
+  ctx.fillStyle=mainHex;
+  ctx.beginPath();
+  ctx.moveTo(cx,h*0.045);
+  ctx.quadraticCurveTo(nxR,h*0.24,sxR,h*0.40);
+  ctx.quadraticCurveTo(sxR*1.01,h*0.62,txR,h*0.84);
+  ctx.lineTo(txL,h*0.84);
+  ctx.quadraticCurveTo(sxL*0.99,h*0.62,sxL,h*0.40);
+  ctx.quadraticCurveTo(nxL,h*0.24,cx,h*0.045);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle=accHex;
+  ctx.beginPath();
+  ctx.moveTo(cx,h*0.065);
+  ctx.lineTo(cx+w*(bodyNoseW*0.65),h*0.34);
+  ctx.lineTo(cx+w*0.03,h*0.83);
+  ctx.lineTo(cx-w*0.03,h*0.83);
+  ctx.lineTo(cx-w*(bodyNoseW*0.65),h*0.34);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.fillStyle=subHex;
+  ctx.fillRect(sxL+w*0.015,h*0.43,w*0.032,h*0.22);
+  ctx.fillRect(sxR-w*0.047,h*0.43,w*0.032,h*0.22);
+
+  ctx.fillStyle="#090c10";
+  ctx.beginPath();
+  ctx.ellipse(cx,h*0.47,w*cockpitR,refH*0.105,0,0,Math.PI*2);
+  ctx.fill();
+  ctx.fillStyle="#f0f6fc";
+  ctx.beginPath();
+  ctx.arc(cx,h*0.46,w*0.054,0,Math.PI*2);
+  ctx.fill();
+  ctx.fillStyle=helmetHex;
+  ctx.fillRect(cx-w*0.045,h*0.438,w*0.09,refH*0.022);
+
+  ctx.fillStyle=mainHex;
+  ctx.fillRect(w*0.15,h*0.855,w*0.70,h*0.10);
+  ctx.strokeRect(w*0.15,h*0.855,w*0.70,h*0.10);
+  ctx.fillStyle=accHex;
+  ctx.fillRect(w*0.18,h*0.885,w*0.64,h*0.032);
 
   return oc;
 }
 
 function getPixelCarSprite(body,wing){
-  var key=body+"|"+wing;
+  var meta=getTeamMetaByBodyWing(body,wing);
+  var key=body+"|"+wing+"|"+meta.sub+"|"+meta.helmet;
   if(!pixelCarSpriteCache[key]){
-    pixelCarSpriteCache[key]=createPixelCarCanvas(body,wing);
+    pixelCarSpriteCache[key]=createSlimBCarCanvas(body,wing,meta.sub,meta.helmet);
   }
   return pixelCarSpriteCache[key];
 }
@@ -852,16 +972,18 @@ var diffs={
 };
 
 var teamPalette=[
-  {code:"RED",body:"#da3633",wing:"#ffa657"},
-  {code:"BLU",body:"#1f6feb",wing:"#79c0ff"},
-  {code:"YEL",body:"#d29922",wing:"#f2cc60"},
-  {code:"GRN",body:"#2ea043",wing:"#f2cc60"},
-  {code:"PUR",body:"#8957e5",wing:"#d2a8ff"},
-  {code:"ORG",body:"#db6d28",wing:"#ffa657"},
-  {code:"CYN",body:"#1b7c83",wing:"#76e3ea"},
-  {code:"PNK",body:"#db61a2",wing:"#ff9bce"},
-  {code:"SLV",body:"#8b949e",wing:"#f0f6fc"},
-  {code:"LIM",body:"#7ee787",wing:"#1f6feb"}
+  {code:"FER",body:"#dc0000",wing:"#ffd60a",sub:"#141820",helmet:"#ffd60a"},
+  {code:"RBR",body:"#141c3a",wing:"#e10600",sub:"#ffd60a",helmet:"#ffd60a"},
+  {code:"MER",body:"#b8c2cc",wing:"#00d2be",sub:"#161b22",helmet:"#00d2be"},
+  {code:"MCL",body:"#ff8000",wing:"#1b1f26",sub:"#2ea8ff",helmet:"#ff8000"},
+  {code:"BEN",body:"#1e90ff",wing:"#4cd964",sub:"#ffd60a",helmet:"#ffd60a"},
+  {code:"LOT",body:"#16181d",wing:"#d4af37",sub:"#f0f6fc",helmet:"#f0f6fc"},
+  {code:"JOR",body:"#f5c71a",wing:"#14161a",sub:"#dc2626",helmet:"#dc2626"},
+  {code:"WIL",body:"#f4f6f9",wing:"#1d4ed8",sub:"#d97706",helmet:"#1d4ed8"},
+  {code:"AST",body:"#00594f",wing:"#cedc00",sub:"#f0f6fc",helmet:"#cedc00"},
+  {code:"ALP",body:"#ff4da6",wing:"#0077cc",sub:"#141820",helmet:"#f0f6fc"},
+  {code:"VLT",body:"#6f42c1",wing:"#39d353",sub:"#f0f6fc",helmet:"#39d353"},
+  {code:"COR",body:"#ff6b6b",wing:"#2b2d42",sub:"#edf2f4",helmet:"#edf2f4"}
 ];
 
 var rivalSpecs=[
@@ -903,7 +1025,7 @@ function recordBestIfNeeded(sec){
   if(typeof bestRecords[key]!=="number"||sec<bestRecords[key]){
     bestRecords[key]=sec;
     isNewBest=true;
-    try{localStorage.setItem("f1_circus_best_v139",JSON.stringify(bestRecords))}catch(e){}
+    try{localStorage.setItem("f1_circus_best_v140",JSON.stringify(bestRecords))}catch(e){}
   }else{
     isNewBest=false;
   }
@@ -1057,7 +1179,7 @@ function initGrid(){
   isNewBest=false;
   var cs=cars[vk],ds=diffs[dk];
   var playerColorIdx=(vk==="spd")?0:(vk==="std")?1:3;
-  var teamCounts=[0,0,0,0,0,0,0,0,0,0];
+  var teamCounts=[0,0,0,0,0,0,0,0,0,0,0,0];
   teamCounts[playerColorIdx]=1;
 
   var rivalCount=Math.max(1,TOTAL_CARS-1);
@@ -1112,7 +1234,7 @@ function initGrid(){
     assignedTeamIndices.push(picked);
   }
 
-  var usedNameNum=[0,0,0,0,0,0,0,0,0,0];
+  var usedNameNum=[0,0,0,0,0,0,0,0,0,0,0,0];
   usedNameNum[playerColorIdx]=1;
   for(var i=0;i<rivalCount;i++){
     var s=rivalSpecs[i%rivalSpecs.length];
@@ -1131,12 +1253,19 @@ function initGrid(){
   }
   gridCamZ=gridSlots[0].z;
   gridIntroTimer=0;
-  elapsed=0;sTimer=0;sLights=0;prevLights=0;bText="";bSubText="";bTimer=0;invTimer=0;slip=false;chicaneWarn=false;warnSoundTimer=0;condAlarmTimer=0;weatherCycleTimer=24.0+Math.random()*12.0;weatherChangesCount=0;
+  elapsed=0;sTimer=0;sLights=0;prevLights=0;bText="";bSubText="";bTimer=0;invTimer=0;slip=false;onPuddle=false;puddleWarnTimer=0;chicaneWarn=false;warnSoundTimer=0;condAlarmTimer=0;weatherCycleTimer=24.0+Math.random()*12.0;weatherChangesCount=0;prevWeatherState=wk;sawHeavyRainCycle=(wk==="heavy_rain");puddles=[];
 }
 
-courseSelect.onchange=carSelect.onchange=diffSelect.onchange=lapsSelect.onchange=carsCountSelect.onchange=weatherSelect.onchange=weatherRandSelect.onchange=function(){
+courseSelect.onchange=carSelect.onchange=diffSelect.onchange=lapsSelect.onchange=carsCountSelect.onchange=weatherRandSelect.onchange=function(){
   if(phase==="waiting")initGrid();
   else syncDesc();
+};
+weatherSelect.onchange=function(){
+  if(phase==="waiting"){
+    initGrid();
+  }else{
+    handleWeatherTransition(weatherSelect.value);
+  }
 };
 bgmSelect.onchange=function(){
   if(phase==="racing"&&!player.finished&&!player.retired){
@@ -1205,6 +1334,7 @@ function update(dt){
   if(player.pitExitInvTimer>0)player.pitExitInvTimer=Math.max(0,player.pitExitInvTimer-dt);
   if(warnSoundTimer>0)warnSoundTimer-=dt;
   if(condAlarmTimer>0)condAlarmTimer-=dt;
+  if(puddleWarnTimer>0)puddleWarnTimer-=dt;
 
   updateSmokes(dt);
   updateWaterSprays(dt);
@@ -1385,7 +1515,12 @@ function update(dt){
       var lt=delayedInput.lt,rt=delayedInput.rt;
       var dullness=getTireSteerDullness(player.tire);
 
-      var wInfo=weatherDefs[wk]||weatherDefs.clear;
+      onPuddle=(!off&&isCarOnPuddle(player.z,player.x));
+      var wInfo=onPuddle?weatherDefs.heavy_rain:(weatherDefs[wk]||weatherDefs.clear);
+      if(onPuddle&&puddleWarnTimer<=0){
+        puddleWarnTimer=0.55;
+        playTone(320,0.09,"sawtooth",0.06,240);
+      }
       var tb=isPressed("Space")&&player.turbo>0&&!off&&up;
       var tf=0.88+0.12*(player.tire/100);
       var hpFactor=0.88+0.12*(player.bodyHp/100);
@@ -1548,7 +1683,8 @@ function update(dt){
         r.turbo=Math.max(0,r.turbo-22*dt);
         if(r.turbo<=0)r.turboActive=false;
       }
-      var wInfoR=weatherDefs[wk]||weatherDefs.clear;
+      var rOnPuddle=(r.pitMode==="none"&&isCarOnPuddle(r.z,roadX(r.z)+r.lane));
+      var wInfoR=rOnPuddle?weatherDefs.heavy_rain:(weatherDefs[wk]||weatherDefs.clear);
       var rTf=0.88+0.12*(r.tire/100);
       var rHpF=0.88+0.12*(r.bodyHp/100);
       var curveMul=1;
@@ -1577,7 +1713,7 @@ function update(dt){
     }
   }
 
-  var sprayLevel=(weatherDefs[wk]?weatherDefs[wk].sprayRate:0);
+  var sprayLevel=Math.max((weatherDefs[wk]?weatherDefs[wk].sprayRate:0),(onPuddle?2:0));
   if(sprayLevel>0&&(phase==="racing"||phase==="finished"||phase==="retired")){
     if(player.speed>4.5){
       spawnWaterSpray(player.z,player.x,player.speed,sprayLevel);
@@ -1700,7 +1836,7 @@ function drawCar(x,y,body,wing,tilt,isSlip,isTurbo,isRetired,isLapped,isPitInv,r
   }
   var sprite=getPixelCarSprite(body,wing);
   ctx.imageSmoothingEnabled=false;
-  ctx.drawImage(sprite,-23,-32,46,64);
+  ctx.drawImage(sprite,-23,-33.5,46,67);
   if(isRetired){
     ctx.fillStyle="rgba(22,27,34,0.45)";
     ctx.fillRect(-14,-22,28,44);
@@ -1952,6 +2088,31 @@ function draw(now){
     if(lm<42){ctx.fillStyle=Math.floor(lm/21)%2===0?"#fff":"#111";ctx.fillRect(cx-ROAD,y,ROAD*2,step+1)}
   }
 
+  if(puddles.length>0){
+    ctx.save();
+    for(var pi=0;pi<puddles.length;pi++){
+      var pd=puddles[pi];
+      var relZ=getTrackRelZ(pd.z,camZ);
+      var py=player.y-relZ;
+      var pLen=pd.halfLen*2;
+      if(py+pLen*0.5<-60||py-pLen*0.5>H+60)continue;
+      var px=roadX(pd.z)+pd.offsetX;
+      var pw=pd.halfW*2;
+      ctx.fillStyle="rgba(56,139,253,0.42)";
+      ctx.strokeStyle="rgba(165,214,255,0.65)";
+      ctx.lineWidth=1.5;
+      ctx.beginPath();
+      ctx.ellipse(px,py,pw*0.5,pLen*0.5,0,0,Math.PI*2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle="rgba(220,240,255,0.22)";
+      ctx.beginPath();
+      ctx.ellipse(px-pw*0.14,py-pLen*0.12,pw*0.22,pLen*0.26,0,0,Math.PI*2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
   var curLapBase=Math.floor(camZ/LAP)*LAP;
   var pitSignOffsets=[PIT_START-1050,PIT_START-620,PIT_START-200];
   for(var ps=0;ps<pitSignOffsets.length;ps++){
@@ -2098,7 +2259,7 @@ function draw(now){
     var cl=Math.min(LAPS,Math.floor(player.z/LAP)+1);
     lapDisplay.textContent=phase==="retired"?"RETIRED":(player.finished?"GOAL!":(cl+" / "+LAPS+" 周"));
     spdDisplay.textContent=Math.round(player.speed*KMH_SCALE)+" km/h";
-    var stLabel=(slip?"スリップストリーム!":"通常走行")+" ["+wInfo.label+"]";
+    var stLabel=(onPuddle?"水たまり走行(大雨相当)!"):(slip?"スリップストリーム!":"通常走行")+" ["+(onPuddle?"大雨(水たまり)":wInfo.label)+"]";
     if(phase==="retired")stLabel="マシン故障停止";
     else if(player.finished)stLabel="完走（ウイニングラン）";
     else if(player.pitMode==="entering")stLabel="ピット進入中";
