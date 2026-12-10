@@ -2259,7 +2259,7 @@ function draw(now){
     var cl=Math.min(LAPS,Math.floor(player.z/LAP)+1);
     lapDisplay.textContent=phase==="retired"?"RETIRED":(player.finished?"GOAL!":(cl+" / "+LAPS+" 周"));
     spdDisplay.textContent=Math.round(player.speed*KMH_SCALE)+" km/h";
-    var stLabel=(onPuddle?"水たまり走行(大雨相当)!"):(slip?"スリップストリーム!":"通常走行")+" ["+(onPuddle?"大雨(水たまり)":wInfo.label)+"]";
+    var stLabel=(onPuddle?"水たまり走行(大雨相当)!":(slip?"スリップストリーム!":"通常走行"))+" ["+(onPuddle?"大雨(水たまり)":wInfo.label)+"]";
     if(phase==="retired")stLabel="マシン故障停止";
     else if(player.finished)stLabel="完走（ウイニングラン）";
     else if(player.pitMode==="entering")stLabel="ピット進入中";
