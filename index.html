@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
-<title>F1 CIRCUS STYLE v1.38</title>
+<title>F1 CIRCUS STYLE v1.39</title>
 <style>
 *{box-sizing:border-box;-webkit-touch-callout:none}
 body{margin:0;padding:10px;background:#16191e;color:#e6edf3;font-family:Meiryo,sans-serif;display:flex;flex-direction:column;align-items:center;user-select:none;-webkit-user-select:none;overflow-x:hidden}
@@ -86,7 +86,7 @@ button.subBtn{width:100%;padding:7px 6px;font-size:12px;font-weight:bold;border-
 </style>
 </head>
 <body>
-<h1>F1 CIRCUS STYLE v1.38</h1>
+<h1>F1 CIRCUS STYLE v1.39</h1>
 <div class="wrap">
   <div class="gameArea">
     <div class="canvasBox" id="canvasBox">
@@ -125,9 +125,9 @@ button.subBtn{width:100%;padding:7px 6px;font-size:12px;font-weight:bold;border-
               <label for="lapsSelect">周回数</label>
               <select id="lapsSelect">
                 <option value="3">3 周（標準）</option>
-                <option value="5" selected>5 周</option>
+                <option value="5">5 周</option>
                 <option value="10">10 周</option>
-                <option value="15">15 周</option>
+                <option value="15" selected>15 周</option>
               </select>
             </div>
             <div class="setupField">
@@ -135,9 +135,9 @@ button.subBtn{width:100%;padding:7px 6px;font-size:12px;font-weight:bold;border-
               <select id="carsCountSelect">
                 <option value="8">8 台（標準）</option>
                 <option value="10">10 台</option>
-                <option value="12" selected>12 台</option>
+                <option value="12">12 台</option>
                 <option value="14">14 台</option>
-                <option value="20">20 台</option>
+                <option value="20" selected>20 台</option>
               </select>
             </div>
             <div class="setupField">
@@ -245,9 +245,9 @@ button.subBtn{width:100%;padding:7px 6px;font-size:12px;font-weight:bold;border-
     </div>
   </div>
   <div class="hist">
-    <b>追加・実装済み仕様一覧（v1.38）</b>
+    <b>追加・実装済み仕様一覧（v1.39）</b>
     <ul>
-      <li>v1.38：デフォルト設定を「難易度 NORMAL・周回数 5周・マシン台数 12台」に変更。ピットイン中（ピットレーン進入〜ピット作業〜ピットアウト合流完了まで）にBGM音量を滑らかにフェードアウトして下げ、コース復帰時に元の設定音量へフェードインで戻すダッキング機能を追加</li>
+      <li>v1.39：ピットイン時のBGM音量を少し引き上げ（68%水準）、Web Audio APIのローシェルフフィルタで低音域（180Hz以下）を重点的に抑えつつコース復帰時にフェードインで元へ戻すよう調整。画面左下の余白に再生中ファイル名を「♪[ファイル名]」（白文字・黒枠）で表示</li>
       <li>v1.37：BGMファイルの参照先をHTML直下の sound フォルダ内の MP3ファイル（sound/music001.mp3 〜 sound/music006.mp3）へ変更</li>
       <li>v1.36：BGM再生をシグナル消灯後のレース開始時に変更し、ゴール・リタイア時にフェードアウト停止＆再生位置リセットを行うよう改善。BGMに「★ランダム」（デフォルト）と「music2_020.wav」を追加し、音楽ボリュームのデフォルトを50%に変更。車体上部の順位表記を黒背景なしの拡大文字へ変更</li>
       <li>v1.35：ローカル同一フォルダのWAVファイル（music_015.wav / music_020.wav / music2_008.wav / music2_017.wav / music2_018.wav）および「音楽なし」の選択と、音楽ボリューム調整を追加。スタート前スクロール中の自車表示をグリッド位置に固定し、レース中は周回遅れ（LAPPED）以外のマシンに現在順位を表示するよう変更</li>
@@ -297,7 +297,7 @@ button.subBtn{width:100%;padding:7px 6px;font-size:12px;font-weight:bold;border-
 </div>
 <script>
 window.addEventListener("DOMContentLoaded",function(){
-var c=document.getElementById("game"),ctx=c.getContext("2d"),W=c.width,H=c.height,ROAD=172,LAP=25500,LAPS=5,TOTAL_CARS=12,GOAL=LAP*LAPS;
+var c=document.getElementById("game"),ctx=c.getContext("2d"),W=c.width,H=c.height,ROAD=172,LAP=25500,LAPS=3,TOTAL_CARS=8,GOAL=LAP*LAPS;
 var Z_SCALE=1.68,KMH_SCALE=15.0;
 var ROAD_CENTER_X=395;
 var START_STRAIGHT_Z=1500;
@@ -313,7 +313,7 @@ var gridCamZ=180;
 var gridIntroTimer=0;
 var resultReturnBtnRect=null;
 try{
-  var saved=localStorage.getItem("f1_circus_best_v138");
+  var saved=localStorage.getItem("f1_circus_best_v139");
   if(saved)bestRecords=JSON.parse(saved)||{};
 }catch(e){}
 
@@ -333,30 +333,77 @@ var bgmTracks=[
 ];
 var bgmAudio=new Audio();
 bgmAudio.loop=true;
+var bgmMediaSource=null;
+var bgmLowShelf=null;
+var bgmGainNode=null;
+var bgmGraphReady=false;
 var currentBgmFile="";
 var bgmFadingOut=false;
 var bgmFadeTimer=0;
 var bgmFadeDuration=1.0;
 var bgmFadeStartVol=0;
 var bgmDuckFactor=1.0;
-var PIT_DUCK_TARGET=0.32;
+var PIT_DUCK_TARGET=0.68;
+var PIT_LOW_CUT_MAX_DB=-14.0;
 
 function getBgmVolume(){
   var v=parseFloat(bgmVolSelect.value);
   return isNaN(v)?0.50:Math.max(0,Math.min(1,v));
 }
 
+function ensureBgmAudioGraph(){
+  if(bgmGraphReady)return true;
+  try{
+    unlockAudio();
+    if(!audioCtx)return false;
+    bgmMediaSource=audioCtx.createMediaElementSource(bgmAudio);
+    bgmLowShelf=audioCtx.createBiquadFilter();
+    bgmLowShelf.type="lowshelf";
+    bgmLowShelf.frequency.value=180;
+    bgmLowShelf.gain.value=0;
+    bgmGainNode=audioCtx.createGain();
+    bgmGainNode.gain.value=getBgmVolume();
+    bgmMediaSource.connect(bgmLowShelf);
+    bgmLowShelf.connect(bgmGainNode);
+    bgmGainNode.connect(audioCtx.destination);
+    bgmGraphReady=true;
+    return true;
+  }catch(e){
+    return false;
+  }
+}
+
+function applyBgmLevels(overrideGain){
+  var baseVol=getBgmVolume();
+  var gVal=(typeof overrideGain==="number")?overrideGain:Math.max(0,Math.min(1,baseVol*bgmDuckFactor));
+  if(bgmGraphReady&&bgmGainNode&&audioCtx){
+    try{
+      bgmAudio.volume=1.0;
+      bgmGainNode.gain.setTargetAtTime(gVal,audioCtx.currentTime,0.03);
+      var pitAmt=Math.max(0,Math.min(1,(1.0-bgmDuckFactor)/(1.0-PIT_DUCK_TARGET)));
+      if(bgmLowShelf){
+        bgmLowShelf.gain.setTargetAtTime(PIT_LOW_CUT_MAX_DB*pitAmt,audioCtx.currentTime,0.04);
+      }
+      return;
+    }catch(e){}
+  }
+  try{
+    bgmAudio.volume=gVal;
+  }catch(e){}
+}
+
 function applyBgmVolume(){
   if(bgmFadingOut)return;
-  try{
-    bgmAudio.volume=Math.max(0,Math.min(1,getBgmVolume()*bgmDuckFactor));
-  }catch(e){}
+  applyBgmLevels();
 }
 
 function resetBgmState(){
   bgmFadingOut=false;
   bgmFadeTimer=0;
   bgmDuckFactor=1.0;
+  if(bgmGraphReady&&bgmLowShelf&&audioCtx){
+    try{bgmLowShelf.gain.setValueAtTime(0,audioCtx.currentTime)}catch(e){}
+  }
   try{
     bgmAudio.pause();
     bgmAudio.currentTime=0;
@@ -385,7 +432,8 @@ function startRaceBgm(){
   bgmAudio.src=targetFile;
   bgmAudio.currentTime=0;
   bgmDuckFactor=1.0;
-  bgmAudio.volume=getBgmVolume();
+  ensureBgmAudioGraph();
+  applyBgmLevels(getBgmVolume());
   try{
     var p=bgmAudio.play();
     if(p&&typeof p.catch==="function")p.catch(function(){});
@@ -401,7 +449,7 @@ function beginBgmFadeOut(){
     }
     bgmFadingOut=true;
     bgmFadeTimer=0;
-    bgmFadeStartVol=Math.max(0.01,bgmAudio.volume);
+    bgmFadeStartVol=Math.max(0.01,getBgmVolume()*bgmDuckFactor);
   }catch(e){
     resetBgmState();
   }
@@ -411,9 +459,7 @@ function updateBgmFade(dt){
   if(bgmFadingOut){
     bgmFadeTimer+=dt;
     var prog=Math.min(1,bgmFadeTimer/bgmFadeDuration);
-    try{
-      bgmAudio.volume=Math.max(0,bgmFadeStartVol*(1-prog));
-    }catch(e){}
+    applyBgmLevels(Math.max(0,bgmFadeStartVol*(1-prog)));
     if(prog>=1){
       resetBgmState();
     }
@@ -424,10 +470,10 @@ function updateBgmFade(dt){
   var fadeStep=dt/0.55;
   if(bgmDuckFactor>targetDuck){
     bgmDuckFactor=Math.max(targetDuck,bgmDuckFactor-fadeStep);
-    applyBgmVolume();
+    applyBgmLevels();
   }else if(bgmDuckFactor<targetDuck){
     bgmDuckFactor=Math.min(targetDuck,bgmDuckFactor+fadeStep);
-    applyBgmVolume();
+    applyBgmLevels();
   }
 }
 
@@ -441,7 +487,7 @@ function unlockAudio(){
   }catch(e){}
 }
 
-var ck="mix",vk="std",dk="normal",wk="clear",wRand=true,phase="waiting",sTimer=0,sLights=0,prevLights=0,t0=0,elapsed=0;
+var ck="mix",vk="std",dk="hard",wk="clear",wRand=true,phase="waiting",sTimer=0,sLights=0,prevLights=0,t0=0,elapsed=0;
 var weatherCycleTimer=0,weatherChangesCount=0;
 var weatherDefs={
   clear:{label:"晴天",grip:1.00,steerMul:1.00,wear:1.00,topMul:1.00,turboMul:1.00,road:"#343942",grass:"#26632b",tint:"rgba(255,235,170,0.02)",sprayRate:0},
@@ -857,7 +903,7 @@ function recordBestIfNeeded(sec){
   if(typeof bestRecords[key]!=="number"||sec<bestRecords[key]){
     bestRecords[key]=sec;
     isNewBest=true;
-    try{localStorage.setItem("f1_circus_best_v138",JSON.stringify(bestRecords))}catch(e){}
+    try{localStorage.setItem("f1_circus_best_v139",JSON.stringify(bestRecords))}catch(e){}
   }else{
     isNewBest=false;
   }
@@ -1021,6 +1067,7 @@ function initGrid(){
   var leftColX=-56;
   var rightColX=56;
   function getGridPosByRank(rankIdx){
+    // rankIdx: 0 = 1st place (front), totalGrid-1 = last place (rear)
     var row=Math.floor(rankIdx/2);
     var isRight=(rankIdx%2===1);
     var reverseRow=(Math.ceil(totalGrid/2)-1)-row;
@@ -1187,7 +1234,14 @@ function update(dt){
     return;
   }
 
-  if(phase==="signal"){
+  if(phase==="grid_intro"){
+    ctx.fillStyle="rgba(13,17,23,0.82)";
+    ctx.fillRect(ROAD_CENTER_X-155,74,310,44);
+    ctx.strokeStyle="#58a6ff";ctx.lineWidth=2;
+    ctx.strokeRect(ROAD_CENTER_X-155,74,310,44);
+    ctx.fillStyle="#f2cc60";ctx.font="bold 18px sans-serif";
+    ctx.fillText("STARTING GRID ("+TOTAL_CARS+"台)",ROAD_CENTER_X,102);
+  }else if(phase==="signal"){
     sTimer+=dt;
     var countElapsed=Math.max(0,sTimer-0.5);
     sLights=(sTimer<0.5)?0:Math.min(5,Math.floor(countElapsed/0.7)+1);
@@ -1970,6 +2024,20 @@ function draw(now){
     drawLeftDistanceGauge();
   }
   if(chicaneWarn){drawChicaneWarning(now)}
+  if(currentBgmFile&&!bgmAudio.paused){
+    var songName=currentBgmFile.split("/").pop();
+    ctx.save();
+    ctx.font="bold 15px sans-serif";
+    ctx.textAlign="left";
+    ctx.textBaseline="alphabetic";
+    ctx.lineJoin="round";
+    ctx.lineWidth=4;
+    ctx.strokeStyle="#000000";
+    ctx.strokeText("♪["+songName+"]",14,H-14);
+    ctx.fillStyle="#ffffff";
+    ctx.fillText("♪["+songName+"]",14,H-14);
+    ctx.restore();
+  }
 
   resultReturnBtnRect=null;
   ctx.textAlign="center";
